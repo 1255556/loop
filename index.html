@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loop · לופ — קו משלוחים יומי בין ביתר עילית, ירושלים ובית שמש</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23111315'/%3E%3Cpath d='M11 18C11 14.134 14.134 11 18 11H23.5' stroke='%23F97316' stroke-width='2.8' stroke-linecap='round' fill='none'/%3E%3Cpath d='M21 8.2L24.2 11L21 13.8' stroke='%23F97316' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M25 18C25 21.866 21.866 25 18 25H12.5' stroke='%23FFFFFF' stroke-width='2.8' stroke-linecap='round' fill='none'/%3E%3Cpath d='M15 27.8L11.8 25L15 22.2' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Loop · לופ — קו משלוחים יומי" />
+  <meta property="og:description" content="קו משלוחים יומי קבוע בין ביתר עילית, ירושלים ובית שמש. הזמנה עד 13:30, איסוף 14:00–15:30, מסירה עד 19:00. 39 ₪ לפרטיים · 32 ₪ לעסקים." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Rubik:wght@500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F7F6F2;
+      --surface: #FFFFFF;
+      --ink: #111315;
+      --ink-2: #3F444C;
+      --muted: #6E747E;
+      --line: #E4E2DA;
+      --brand: #EA580C;
+      --brand-hover: #C2410C;
+      --brand-tint: #FFF3EC;
+      --ok: #15803D;
+      --ok-tint: #ECFDF5;
+    }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Assistant', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .num { font-family: 'Rubik', 'Assistant', sans-serif; letter-spacing: -0.02em; }
+    .en-mark { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.04em; font-weight: 700; }
+
+    /* Top utility bar */
+    .util-bar {
+      background: var(--ink);
+      color: #D4D7DD;
+      font-size: 13px;
+      padding: 7px 20px;
+    }
+    .util-inner {
+      max-width: 1220px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .util-bar a { color: #FFFFFF; text-decoration: none; font-weight: 600; }
+    .util-bar a:hover { color: #FB923C; }
+
+    /* Header */
+    .nav {
+      background: rgba(247,246,242,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 80;
+    }
+    .nav-inner {
+      max-width: 1220px; margin: 0 auto; padding: 13px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--ink);
+    }
+    .brand-name { font-size: 25px; line-height: 1; display: flex; align-items: baseline; gap: 7px; }
+    .brand-he { font-family: 'Rubik', sans-serif; font-weight: 700; font-size: 19px; color: var(--muted); }
+    .nav-menu { display: flex; align-items: center; gap: 26px; }
+    .nav-menu a.nl { text-decoration: none; color: var(--ink-2); font-size: 15px; font-weight: 600; }
+    .nav-menu a.nl:hover { color: var(--brand); }
+    .btn-dark {
+      background: var(--ink); color: #fff; text-decoration: none;
+      padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 14.5px;
+      transition: background 0.15s; white-space: nowrap;
+    }
+    .btn-dark:hover { background: #262A30; }
+
+    /* Hero */
+    .hero {
+      max-width: 1220px; margin: 0 auto;
+      padding: 56px 20px 44px;
+      display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center;
+    }
+    .eyebrow {
+      font-size: 13.5px; font-weight: 700; color: var(--brand);
+      margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+    }
+    .eyebrow::before {
+      content: ""; width: 22px; height: 2px; background: var(--brand); display: inline-block;
+    }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: 38px; line-height: 1.08; font-weight: 800; color: var(--ink);
+    }
+    .hero p.lead {
+      margin: 0 0 28px;
+      font-size: 18px; color: var(--ink-2); max-width: 540px; line-height: 1.6;
+    }
+    .hero-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .btn-brand {
+      background: var(--brand); color: #fff; text-decoration: none;
+      padding: 14px 28px; border-radius: 9px; font-weight: 700; font-size: 16px;
+      transition: background 0.15s;
+    }
+    .btn-brand:hover { background: var(--brand-hover); }
+    .btn-outline {
+      background: transparent; color: var(--ink); text-decoration: none;
+      border: 1.5px solid #C8C5BA; padding: 13px 22px; border-radius: 9px;
+      font-weight: 700; font-size: 15.5px;
+    }
+    .btn-outline:hover { border-color: var(--ink); }
+
+    /* Route Diagram Visual Card */
+    .loop-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 26px;
+    }
+    .panel-top {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 18px;
+    }
+    .panel-title { font-family: 'Rubik', sans-serif; font-weight: 700; font-size: 16px; }
+    .live-dot {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12.5px; font-weight: 700; color: var(--ok);
+    }
+    .live-dot::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok);
+    }
+    .route-diagram {
+      background: var(--paper); border: 1px solid var(--line);
+      border-radius: 12px; padding: 16px; margin-bottom: 18px;
+    }
+    .route-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 0; border-bottom: 1px solid var(--line); gap: 12px;
+    }
+    .route-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .rr-name { font-weight: 700; font-size: 15.5px; color: var(--ink); }
+    .rr-sub { font-size: 13px; color: var(--muted); }
+    .rr-price { font-family: 'Rubik', sans-serif; font-weight: 800; font-size: 19px; color: var(--ink); white-space: nowrap; }
+    .rr-soon { font-size: 12.5px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); padding: 3px 10px; border-radius: 6px; }
+
+    /* Timeline strip */
+    .timeline-band {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .timeline-inner {
+      max-width: 1220px; margin: 0 auto; padding: 28px 20px;
+      display: grid; grid-template-columns: 1fr; gap: 20px;
+    }
+    .tl-item { display: flex; align-items: flex-start; gap: 14px; }
+    .tl-time {
+      font-family: 'Space Grotesk', 'Rubik', sans-serif;
+      font-weight: 700; font-size: 22px; color: var(--brand);
+      min-width: 110px; line-height: 1.1;
+    }
+    .tl-item h3 { margin: 0 0 2px; font-size: 16px; font-weight: 700; }
+    .tl-item p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    /* Sections */
+    .sec { max-width: 1220px; margin: 0 auto; padding: 64px 20px; }
+    .sec-header { max-width: 620px; margin-bottom: 34px; }
+    .sec-header h2 { margin: 0 0 8px; font-size: 30px; font-weight: 800; line-height: 1.18; }
+    .sec-header p { margin: 0; font-size: 16.5px; color: var(--muted); }
+
+    /* Editorial Pricing Table */
+    .pricing-table {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .pt-row {
+      display: grid; grid-template-columns: 1fr; gap: 10px;
+      padding: 22px 24px; border-bottom: 1px solid var(--line);
+      align-items: center;
+    }
+    .pt-row:last-child { border-bottom: none; }
+    .pt-title { font-family: 'Rubik', sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 2px; }
+    .pt-desc { font-size: 14.5px; color: var(--muted); }
+    .pt-price { font-family: 'Rubik', sans-serif; font-weight: 800; font-size: 26px; color: var(--ink); }
+    .pt-price small { font-size: 13.5px; font-weight: 500; color: var(--muted); }
+    .pt-cta { justify-self: start; }
+
+    /* Zones 2x2 architectural grid */
+    .zones-grid {
+      display: grid; grid-template-columns: 1fr; gap: 1px;
+      background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    }
+    .z-cell { background: var(--surface); padding: 24px; }
+    .z-cell.muted { background: #FAF9F6; }
+    .z-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .z-top h3 { margin: 0; font-size: 17px; font-weight: 700; }
+    .z-rate { font-family: 'Rubik', sans-serif; font-weight: 700; font-size: 14px; color: var(--brand); white-space: nowrap; }
+    .z-cell p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+
+    /* B2B split block */
+    .b2b-band {
+      background: var(--ink); color: #F5F5F3;
+      border-radius: 16px; padding: 38px 28px;
+      display: grid; grid-template-columns: 1fr; gap: 26px; align-items: center;
+    }
+    .b2b-band h2 { margin: 0 0 10px; font-size: 28px; font-weight: 800; color: #fff; }
+    .b2b-band p { margin: 0; font-size: 16px; color: #C7CBD2; max-width: 600px; }
+    .b2b-list {
+      display: flex; flex-wrap: wrap; gap: 16px; margin-top: 18px;
+      font-size: 14px; color: #E5E7EB; font-weight: 600;
+    }
+    .b2b-list span { border-bottom: 1px solid #3F444C; padding-bottom: 3px; }
+
+
+    /* Comparison, calculator, trust */
+    .cmp-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:var(--surface); }
+    table.cmp { width:100%; border-collapse:collapse; min-width:640px; font-size:15px; }
+    table.cmp th, table.cmp td { padding:14px 16px; text-align:right; border-bottom:1px solid var(--line); }
+    table.cmp th { font-family:'Rubik',sans-serif; font-size:14px; color:var(--muted); }
+    table.cmp tr.hl td { background:#FFF3E8; font-weight:700; color:var(--ink); }
+    table.cmp tr:last-child td { border-bottom:none; }
+    .cmp-note { font-size:13px; color:var(--muted); margin-top:10px; }
+    .calc { border:1px solid var(--line); border-radius:16px; background:var(--surface); padding:24px; display:grid; gap:16px; }
+    .calc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; }
+    .calc label { font-size:14px; font-weight:600; color:var(--ink-2); display:grid; gap:6px; }
+    .calc select, .calc input[type=number] { padding:11px 12px; border:1px solid var(--line); border-radius:10px; font-size:16px; background:#fff; color:var(--ink); }
+    .calc-check { display:flex; align-items:center; gap:8px; font-size:14.5px; font-weight:600; color:var(--ink-2); }
+    .calc-total { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-top:1px solid var(--line); padding-top:16px; }
+    .calc-total .sum { font-family:'Rubik',sans-serif; font-size:34px; font-weight:800; color:var(--ink); }
+    .trust-strip { display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:20px; font-size:14.5px; font-weight:600; color:var(--ink-2); }
+    .trust-strip span::before { content:"✓ "; color:var(--brand); font-weight:800; }
+    .countdown { display:inline-flex; align-items:center; gap:8px; margin-top:16px; background:#111315; color:#fff; border-radius:999px; padding:9px 16px; font-size:14.5px; font-weight:700; }
+    .countdown b { color:#FB923C; font-family:'Rubik',sans-serif; }
+    .report-sample { background:#fff; color:var(--ink); border-radius:12px; padding:16px; font-size:13.5px; overflow-x:auto; }
+    .report-sample table { width:100%; border-collapse:collapse; min-width:420px; }
+    .report-sample th, .report-sample td { padding:7px 8px; text-align:right; border-bottom:1px solid var(--line); }
+    .report-sample th { color:var(--muted); font-size:12.5px; }
+
+
+    .sol-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
+    .sol-card { border:1px solid var(--line); border-radius:14px; background:var(--surface); padding:20px; }
+    .sol-card h3 { margin:0 0 8px; font-size:17.5px; }
+    .sol-card p { margin:0; font-size:14.5px; color:var(--ink-2); }
+    .sol-card .tag { display:inline-block; font-size:12px; font-weight:800; color:var(--brand); margin-bottom:10px; }
+    .sol-card.featured { background:#111315; border-color:#111315; }
+    .sol-card.featured h3 { color:#fff; }
+    .sol-card.featured p { color:#C7CBD2; }
+    .sol-card.featured .tag { color:#FB923C; }
+
+    /* FAQ minimal */
+    .faq-wrap { border-top: 1px solid var(--line); }
+    details.fq { border-bottom: 1px solid var(--line); padding: 18px 0; }
+    details.fq summary {
+      font-family: 'Rubik', sans-serif; font-weight: 600; font-size: 16.5px;
+      cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;
+    }
+    details.fq summary::after { content: "+"; font-size: 22px; color: var(--muted); font-weight: 400; }
+    details.fq[open] summary::after { content: "−"; color: var(--brand); }
+    details.fq p { margin: 10px 0 0; font-size: 15px; color: var(--ink-2); max-width: 740px; }
+
+    /* Clean Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      padding: 36px 20px;
+      font-size: 14px; color: var(--muted);
+    }
+    .foot-inner {
+      max-width: 1220px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+    }
+    footer a { color: var(--ink); text-decoration: none; font-weight: 700; }
+    footer a:hover { color: var(--brand); }
+
+    /* Minimal floating contact pill */
+    .wa-btn {
+      position: fixed; bottom: 20px; left: 20px; z-index: 90;
+      background: var(--ink); color: #fff; text-decoration: none;
+      padding: 11px 18px; border-radius: 999px; font-weight: 700; font-size: 14px;
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid #2D3138;
+    }
+    .wa-btn:hover { background: var(--brand); border-color: var(--brand); }
+
+    @media (max-width: 760px) { .nav-menu a.nl { display: none; } .hero h1 { font-size: 31px; } }
+    @media (min-width: 900px) {
+      .hero { grid-template-columns: 1.15fr 0.85fr; padding: 72px 20px 64px; gap: 52px; }
+      .hero h1 { font-size: 50px; }
+      .timeline-inner { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+      .pt-row { grid-template-columns: 1.7fr 0.9fr auto; gap: 24px; }
+      .pt-cta { justify-self: end; }
+      .zones-grid { grid-template-columns: repeat(2, 1fr); }
+      .b2b-band { grid-template-columns: 1.4fr 0.6fr; padding: 48px 44px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="util-bar">
+    <div class="util-inner">
+      <span>קו יומי פעיל א׳–ה׳ · ביתר עילית, ירושלים ובית שמש · שומר שבת</span>
+      <span>מענה אישי ישיר — ירמיהו גרף: <a href="tel:0556722329" dir="ltr">055-672-2329</a></span>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <svg width="44" height="44" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect width="36" height="36" rx="9" fill="#111315"/>
+  <path d="M11 18C11 14.134 14.134 11 18 11H23.5" stroke="#F97316" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M21 8.2L24.2 11L21 13.8" stroke="#F97316" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M25 18C25 21.866 21.866 25 18 25H12.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M15 27.8L11.8 25L15 22.2" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+        <span class="brand-name"><span class="en-mark">loop</span><span class="brand-he">לופ</span></span>
+      </a>
+      <div class="nav-menu">
+        <a class="nl" href="#pricing">מחירון</a>
+        <a class="nl" href="#zones">אזורי חלוקה</a>
+        <a class="nl" href="#solutions">פתרונות לעסקים</a>
+        <a class="nl" href="#faq">שאלות</a>
+        <a class="btn-dark" href="./order.html">הזמנת משלוח</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">קו משלוחים יומי קבוע · דלת לדלת</div>
+      <h1>יוצא כל יום.<br/>מגיע באותו ערב.<br/><span style="font-size:.62em;">ביתר ↔ ירושלים ובית שמש.</span></h1>
+      <p class="lead">
+        מזמינים עד 13:30, אוספים מהדלת או מהחנות בצהריים, ומוסרים עוד באותו הערב עד 19:00.
+        בלי תעריף מונית, בלי המתנה של שלושה ימים ובלי קנס "אזור חריג" על ביתר.
+      </p>
+      <div class="hero-cta-row">
+        <a class="btn-brand" href="./order.html">להזמנת משלוח</a>
+        <a class="btn-outline" href="https://wa.me/972556722329?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%A8%D7%9E%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%9E%D7%A9%D7%9C%D7%95%D7%97%20%D7%91-Loop" target="_blank">שיחה ישירה עם ירמי</a>
+      </div>
+      <div class="countdown" id="cutoffBox">הזמנות לקו של היום נסגרות בעוד <b id="cutoffTimer">—</b></div>
+      <div class="trust-strip">
+        <span>מפעיל אישי עם שם וטלפון ישיר</span>
+        <span>מחיר סופי ידוע מראש</span>
+        <span>איסוף מהדלת או מהדלפק</span>
+        <span>שומר שבת</span>
+      </div>
+    </div>
+
+    <div class="loop-panel">
+      <div class="panel-top">
+        <span class="panel-title">הלופ היומי · שני הכיוונים</span>
+        <span class="live-dot">פועל א׳–ה׳</span>
+      </div>
+
+      <div class="route-diagram">
+        <svg viewBox="0 0 380 82" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="מסלול הקו היומי">
+          <path d="M48 40 H188 H332" stroke="#D1CEC4" stroke-width="2" stroke-dasharray="5 5"/>
+          <path d="M48 40 C110 14, 270 14, 332 40" stroke="#EA580C" stroke-width="2.2"/>
+          <circle cx="332" cy="40" r="8" fill="#111315"/>
+          <circle cx="190" cy="40" r="8" fill="#EA580C"/>
+          <circle cx="48" cy="40" r="8" fill="#111315"/>
+          <text x="332" y="68" text-anchor="middle" fill="#111315" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700">ביתר עילית</text>
+          <text x="190" y="68" text-anchor="middle" fill="#EA580C" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700">בית שמש</text>
+          <text x="48" y="68" text-anchor="middle" fill="#111315" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700">ירושלים</text>
+        </svg>
+      </div>
+
+      <div class="route-row">
+        <div>
+          <div class="rr-name">ביתר עילית ↔ ירושלים</div>
+          <div class="rr-sub">עסקים קבועים: 32 ₪ לכיוון · קצוות +15 ₪</div>
+        </div>
+        <div class="rr-price">39 ₪</div>
+      </div>
+      <div class="route-row">
+        <div>
+          <div class="rr-name">ביתר עילית ↔ בית שמש</div>
+          <div class="rr-sub">יומי א׳–ה׳ · כולל רמב״ש א׳–ה׳ · עסקים: 32 ₪</div>
+        </div>
+        <div class="rr-price">39 ₪</div>
+      </div>
+      <div class="route-row">
+        <div>
+          <div class="rr-name">חבילה נוספת לאותה כתובת</div>
+          <div class="rr-sub">עד 5 ק״ג (+5 ₪) · קרטון גדול (+10 ₪)</div>
+        </div>
+        <div class="rr-price" style="color:var(--brand);">+5 ₪</div>
+      </div>
+      <div class="route-row">
+        <div>
+          <div class="rr-name" style="color:var(--muted);">ביתר עילית ↔ בני ברק</div>
+          <div class="rr-sub">הקו הבא בהתרחבות</div>
+        </div>
+        <span class="rr-soon">בקרוב</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="timeline-band">
+    <div class="timeline-inner">
+      <div class="tl-item">
+        <div class="tl-time">עד 13:30</div>
+        <div><h3>פתיחת הזמנות</h3><p>ממלאים כתובות בדף ההזמנה או בוואטסאפ — הכתובת מאומתת מראש עם קישור ניווט מדויק.</p></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">14:00–15:30</div>
+        <div><h3>חלון איסוף קבוע</h3><p>השליח עובר לפי מסלול מסודר, מתאם 5 דקות מראש ואוסף מהדלת או מהדלפק.</p></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">עד 19:00</div>
+        <div><h3>מסירה באותו הערב</h3><p>כל החבילות נמסרות עוד באותו היום, בלי להישאר במחסן מיון ובלי המתנה למחר.</p></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="sec" id="compare">
+    <div class="sec-header">
+      <h2>למה לא דואר, חברת הפצה או מונית?</h2>
+      <p>אותה חבילה מביתר לירושלים או לבית שמש — כמה היא עולה וכמה זמן היא לוקחת בכל דרך.</p>
+    </div>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <tr><th>דרך</th><th>מחיר לחבילה</th><th>זמן</th><th>איך זה עובד</th></tr>
+        <tr class="hl"><td>Loop · לופ</td><td>39 ₪ · עסקים 32 ₪</td><td>באותו ערב</td><td>איסוף מהדלת, מסירה עד 19:00, בלי קנס אזור חריג על ביתר</td></tr>
+        <tr><td>דואר ישראל</td><td>65 ₪ ליחידה</td><td>יום עסקים הבא ומעלה</td><td>בדרך כלל מסניף לסניף; עד הדלת בתשלום נוסף</td></tr>
+        <tr><td>חברת הפצה ארצית</td><td>35–50 ₪</td><td>2–7 ימי עסקים</td><td>ביתר נחשבת אזור חריג — זמן ארוך יותר</td></tr>
+        <tr><td>שליח פרטי דחוף</td><td>118–225 ₪</td><td>שעות</td><td>נסיעה מיוחדת רק בשביל החבילה שלכם</td></tr>
+        <tr><td>מונית</td><td>120–250 ₪</td><td>שעות</td><td>בלי מעקב, בלי אחריות, תלוי בנהג</td></tr>
+      </table>
+    </div>
+    <p class="cmp-note">מחירי המתחרים לפי פרסומי החברות ואתרי חנויות שעובדות איתן, נכון לדצמבר 2026, ועשויים להשתנות.</p>
+  </section>
+
+  <section class="sec" id="calculator" style="padding-top:8px;">
+    <div class="sec-header">
+      <h2>מחשבון מחיר</h2>
+      <p>בחרו מסלול וכמות וראו את המחיר הסופי מראש — בדיוק כמו בטופס ההזמנה.</p>
+    </div>
+    <div class="calc">
+      <div class="calc-grid">
+        <label>מסלול
+          <select id="calcRoute">
+            <option value="jlm">ביתר ↔ ירושלים</option>
+            <option value="bs">ביתר ↔ בית שמש</option>
+          </select>
+        </label>
+        <label>כמה חבילות לאותה כתובת?
+          <input type="number" id="calcQty" value="1" min="1" max="20"/>
+        </label>
+        <label>גודל החבילה
+          <select id="calcSize">
+            <option value="std">רגילה · עד 5 ק״ג</option>
+            <option value="large">קרטון גדול · +10 ₪ לחבילה</option>
+          </select>
+        </label>
+      </div>
+      <label class="calc-check"><input type="checkbox" id="calcEdge"/> הכתובת בירושלים היא בשכונת קצה (נווה יעקב, פסגת זאב, גילה, הר חומה, ארמון הנציב, עין כרם) · +15 ₪</label>
+      <label class="calc-check"><input type="checkbox" id="calcBiz"/> אני עסק קבוע (32 ₪ במקום 39 ₪, מ־25 חבילות בחודש)</label>
+      <div class="calc-total">
+        <div><div style="font-size:14px;color:var(--muted);font-weight:600;">סה״כ כולל מע״מ</div><div class="sum" id="calcSum">39 ₪</div></div>
+        <a class="btn-brand" href="./order.html">להזמנה במחיר הזה</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="pricing">
+    <div class="sec-header">
+      <h2>מחירון ברור. בלי הפתעות.</h2>
+      <p>כל המחירים הם לדלת-לדלת לשני הכיוונים, כולל מע״מ, בלי קנס אזור חריג על ביתר — תוספת קבועה של 15 ₪ רק לשכונות קצה בירושלים, ידועה מראש בטופס.</p>
+    </div>
+
+    <div class="pricing-table">
+      <div class="pt-row">
+        <div>
+          <div class="pt-title">משלוח פרטי · דלת לדלת</div>
+          <div class="pt-desc">ביתר עילית ↔ ירושלים (מרכז) או בית שמש · עד 5 ק״ג כלול · אשראי/ביט ללא עמלה.</div>
+        </div>
+        <div class="pt-price">39 ₪ <small>/ לכיוון</small></div>
+        <a class="btn-brand pt-cta" href="./order.html">הזמן משלוח</a>
+      </div>
+
+      <div class="pt-row">
+        <div>
+          <div class="pt-title">מסלול עסקים קבועים</div>
+          <div class="pt-desc">איסוף יומי מהעסק, אפשרות להלוך-חזור יומי ממעבדות וספקים, חיוב חודשי או כרטיסייה. (תעריף מיוחד מ-25+ חבילות/חודש).</div>
+        </div>
+        <div class="pt-price">32 ₪ <small>/ לכיוון</small></div>
+        <a class="btn-outline pt-cta" href="./order.html?type=business">הזמנה עסקית</a>
+      </div>
+
+      <div class="pt-row">
+        <div>
+          <div class="pt-title">ריבוי חבילות לאותה כתובת</div>
+          <div class="pt-desc">על החבילה הראשונה משלמים מחיר רגיל — וכל חבילה נוספת לאותו יעד עולה רק +5 ₪ (או +10 ₪ לקרטון גדול). 2 קרטונים גדולים = 61 ₪ בלבד.</div>
+        </div>
+        <div class="pt-price">+5 ₪ <small>/ יח׳ נוספת</small></div>
+        <a class="btn-outline pt-cta" href="./order.html">חישוב בטופס</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="zones" style="padding-top: 8px;">
+    <div class="sec-header">
+      <h2>אזורי החלוקה שלנו</h2>
+      <p>אנחנו בוחרים להישאר ממוקדים כדי לעמוד בזמנים כל יום מחדש.</p>
+    </div>
+
+    <div class="zones-grid">
+      <div class="z-cell">
+        <div class="z-top"><h3>ירושלים — שכונות הקו והמרכז</h3><span class="z-rate">39 ₪ · עסקים 32 ₪</span></div>
+        <p>גאולה, מאה שערים, רוממה, סנהדריה, שמואל הנביא, בר אילן, רמת אשכול, מעלות דפנה, רמות, הר נוף, גבעת שאול, בית וגן, רמת שלמה, מרכז העיר, רחביה, קטמון, מלחה ותלפיות.</p>
+      </div>
+      <div class="z-cell">
+        <div class="z-top"><h3>ירושלים — שכונות קצה</h3><span class="z-rate">+15 ₪ (זיהוי אוטומטי)</span></div>
+        <p>נווה יעקב, פסגת זאב, עין כרם (והדסה), גילה, הר חומה וארמון הנציב. הטופס מזהה את שם הרחוב אוטומטית ומציג את המחיר המדויק מראש.</p>
+      </div>
+      <div class="z-cell">
+        <div class="z-top"><h3>ביתר עילית ובית שמש</h3><span class="z-rate">יומי א׳–ה׳ · 39 ₪ / 32 ₪</span></div>
+        <p>כל גבעות ורחובות ביתר עילית (A, B, C), וכל שכונות בית שמש כולל רמת בית שמש א׳, ב׳, ג׳, ד׳, ה׳ ואזורי התעשייה.</p>
+      </div>
+      <div class="z-cell muted">
+        <div class="z-top"><h3>בני ברק והמרכז</h3><span class="z-rate" style="color:var(--muted);">בקרוב</span></div>
+        <p>נמצא בשלב התכנון לקראת פתיחת קו נפרד. בעלי עסקים שמעוניינים בקו קבוע לבני ברק מוזמנים להשאיר הודעה לירמי.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="sec" id="solutions" style="padding-top:8px;">
+    <div class="sec-header">
+      <h2>פתרונות לעסקים</h2>
+      <p>לא רק שליח. מערכת יומית קבועה שמורידה מהעסק נסיעות, גבייה, החזרות ומעקב.</p>
+    </div>
+    <div class="sol-grid">
+      <div class="sol-card featured">
+        <span class="tag">הכי מבוקש</span>
+        <h3>גוביינא — גובים מהלקוח בשבילכם</h3>
+        <p>מוכרים מהבית או מהחנות בלי אתר ובלי סליקה? השליח מוסר את המוצר, גובה מהמקבל במזומן או בביט, והכסף מועבר אליכם ומופיע בדוח החודשי. אתם מוכרים — אנחנו מוסרים וגובים.</p>
+      </div>
+      <div class="sol-card">
+        <span class="tag">איסוף קבוע</span>
+        <h3>שליח שעובר כל יום</h3>
+        <p>לא צריך להזמין כל פעם מחדש. איסוף יומי מהדלפק בשעה קבועה, א׳–ה׳, ומסירה באותו ערב בירושלים או בבית שמש.</p>
+      </div>
+      <div class="sol-card">
+        <span class="tag">הלוך־חזור</span>
+        <h3>מעבדות וספקים</h3>
+        <p>שולחים עבודה למעבדה בירושלים בבוקר שלמחרת? היא חוזרת אליכם על אותו קו בערב. שני הכיוונים, כל יום, בלי נסיעות שלכם.</p>
+      </div>
+      <div class="sol-card">
+        <span class="tag">החזרות</span>
+        <h3>החזרות בלי כאב ראש</h3>
+        <p>לקוח רוצה להחליף או להחזיר? אוספים ממנו וחוזרים אליכם על הקו היומי, במחיר ידוע מראש.</p>
+      </div>
+      <div class="sol-card">
+        <span class="tag">מעקב</span>
+        <h3>עדכון בכל שלב</h3>
+        <p>הודעה בוואטסאפ כשהחבילה נאספה וכשהיא נמסרה, עם שם המקבל. הלקוח לא מתקשר לשאול איפה החבילה.</p>
+      </div>
+      <div class="sol-card">
+        <span class="tag">חיוב</span>
+        <h3>חשבונית אחת ודוח חודשי</h3>
+        <p>כל המשלוחים, הגבייה וההחזרות בדוח אחד מסודר בסוף החודש, עם חשבונית מרוכזת. בלי קבלות מפוזרות.</p>
+      </div>
+      <div class="sol-card">
+        <span class="tag">ביטחון</span>
+        <h3>חבילות יקרות</h3>
+        <p>פאה, עבודת מעבדה או מכשיר יקר — מצהירים על הערך מראש ומסכמים כיסוי מורחב לפני האיסוף.</p>
+      </div>
+      <div class="sol-card">
+        <span class="tag">מכירות ביתיות</span>
+        <h3>מוכרות מהבית?</h3>
+        <p>איסוף מהדלת בביתר ומסירה ללקוחות בירושלים ובבית שמש באותו ערב, כולל גבייה מהלקוחה. בלי לצאת מהבית.</p>
+      </div>
+      <div class="sol-card">
+        <span class="tag">ניסיון</span>
+        <h3>שבוע ניסיון בלי התחייבות</h3>
+        <p>מתחילים בשבוע אחד, רואים שהקו עובד, ורק אז מחליטים. תעריף עסקי 32 ₪ לכיוון מ־25 חבילות בחודש.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="business" style="padding-top: 8px;">
+    <div class="b2b-band">
+      <div>
+        <h2>משלוחים קבועים לעסקים בביתר</h2>
+        <p>במקום לבזבז שעות על נסיעות לירושלים או לשלם 150 ₪ למונית על כל עבודה דחופה — שליח קבוע עובר אצלכם כל יום בצהריים, כולל קו הלוך-חזור ממעבדות וספקים.</p>
+        <div class="b2b-list">
+          <span>מרפאות ומעבדות שיניים</span>
+          <span>חנויות אופטיקה</span>
+          <span>מעבדות סלולר</span>
+          <span>דפוס ומתנות</span>
+          <span>פאות ומכירות ביתיות</span>
+        </div>
+      </div>
+      <div class="report-sample">
+        <strong>כך נראה הדוח החודשי שלכם</strong>
+        <table>
+          <tr><th>תאריך</th><th>מסלול</th><th>סטטוס</th><th>סכום</th></tr>
+          <tr><td>03/12</td><td>ביתר ← ירושלים</td><td>נמסר 17:42</td><td>32 ₪</td></tr>
+          <tr><td>03/12</td><td>ירושלים ← ביתר</td><td>נמסר 18:15</td><td>32 ₪</td></tr>
+          <tr><td>04/12</td><td>ביתר ← בית שמש</td><td>נמסר 16:58</td><td>32 ₪</td></tr>
+        </table>
+        <div style="margin-top:8px;color:var(--muted);">שבוע ניסיון בלי התחייבות · חשבונית מרוכזת אחת בסוף חודש · איסוף יומי מהדלפק</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <a class="btn-brand" style="text-align:center;" href="./order.html?type=business">פתיחת הזמנה עסקית</a>
+        <a style="text-align:center; color:#D4D7DD; font-size:14px; font-weight:600; text-decoration:none;" href="tel:0556722329">שיחה ישירה עם ירמי: 055-672-2329</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" style="padding-top: 8px;">
+    <div class="sec-header">
+      <h2>שאלות נפוצות</h2>
+    </div>
+    <div class="faq-wrap">
+      <details class="fq" open>
+        <summary>איך עובד לוח הזמנים של הקו היומי?</summary>
+        <p>מזמינים עד 13:30 · אוספים בין 14:00 ל-15:30 · מוסרים עד 19:00 באותו היום (א׳–ה׳). הזמנה שמתקבלת אחרי 13:30 משובצת אוטומטית לקו של יום העסקים הבא.</p>
+      </details>
+      <details class="fq">
+        <summary>אפשר לשלוח גם מירושלים או בית שמש אל ביתר עילית?</summary>
+        <p>כן. הקו פועל בשני הכיוונים מדי יום — בטופס ההזמנה יש כפתור להחלפת כיוון בלחיצה אחת.</p>
+      </details>
+      <details class="fq">
+        <summary>מתי נפתח קו בני ברק?</summary>
+        <p>קו בני ברק יושק בשלב הבא כקו ייעודי נפרד, כדי לשמור כרגע על דיוק מלא ועמידה בזמנים בקו ביתר–ירושלים–בית שמש.</p>
+      </details>
+      <details class="fq">
+        <summary>איך משלמים?</summary>
+        <p>לקוחות פרטיים משלמים מראש בקישור אשראי/ביט (ללא עמלה) או במזומן לשליח (+5 ₪ דמי גבייה). לעסקים קבועים יש חשבון חודשי מרוכז או כרטיסיית משלוחים.</p>
+      </details>
+      <details class="fq">
+        <summary>מה קורה אם המקבל לא עונה או לא בבית?</summary>
+        <p>השליח מתקשר למקבל לפני ההגעה. אם אין מענה, מתקשרים גם לשולח. השארה ליד הדלת נעשית רק באישור מפורש, עם תמונת אישור. אם אי אפשר למסור, החבילה חוזרת לקו של יום העסקים הבא בתיאום מראש.</p>
+      </details>
+      <details class="fq">
+        <summary>מה האחריות על חבילה יקרה?</summary>
+        <p>האחריות הבסיסית היא עד 300 ₪ לחבילה. לחבילה יקרה יותר — פאה, עבודת מעבדה, מכשיר — מצהירים על הערך מראש בוואטסאפ ומסכמים כיסוי מורחב לפני האיסוף, כדי שלא יהיו הפתעות.</p>
+      </details>
+      <details class="fq">
+        <summary>אפשר לגבות תשלום מהמקבל (גוביינא)?</summary>
+        <p>לעסקים קבועים כן, בתיאום מראש: השליח גובה מהמקבל במזומן או בביט, והסכום מועבר לשולח ומופיע בדוח החודשי.</p>
+      </details>
+      <details class="fq">
+        <summary>אפשר להחזיר מוצר דרככם?</summary>
+        <p>כן. החזרה נאספת מהלקוח וחוזרת לעסק על אותו קו יומי, במחיר הרגיל של הכיוון. מתאמים בוואטסאפ או בטופס ההזמנה בכיוון ההפוך.</p>
+      </details>
+      <details class="fq">
+        <summary>איך יודעים שהחבילה נמסרה?</summary>
+        <p>השולח מקבל עדכון בוואטסאפ כשהחבילה נאספה וכשהיא נמסרה, עם שם המקבל. לעסקים קבועים כל המסירות מופיעות גם בדוח החודשי.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-inner">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <svg width="44" height="44" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect width="36" height="36" rx="9" fill="#111315"/>
+  <path d="M11 18C11 14.134 14.134 11 18 11H23.5" stroke="#F97316" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M21 8.2L24.2 11L21 13.8" stroke="#F97316" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M25 18C25 21.866 21.866 25 18 25H12.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M15 27.8L11.8 25L15 22.2" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+        <div>
+          <strong style="color:var(--ink);">Loop · לופ</strong> — בהנהלת ירמיהו גרף<br/>
+          <span>ביתר עילית · ירושלים · בית שמש (ימים א׳–ה׳ · שומר שבת)</span>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center;">
+        <a href="tel:0556722329" dir="ltr">055-672-2329</a>
+        <a href="https://wa.me/972556722329" target="_blank">וואטסאפ ישיר</a>
+        <a href="./beitar-jerusalem.html">משלוחים ביתר–ירושלים</a>
+        <a href="./beitar-beit-shemesh.html">משלוחים ביתר–בית שמש</a>
+        <a href="./order.html">הזמנת משלוח ←</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-btn" href="https://wa.me/972556722329?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%A8%D7%9E%D7%99%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%20%D7%9C%D7%92%D7%91%D7%99%20%D7%9E%D7%A9%D7%9C%D7%95%D7%97%20%D7%91-Loop" target="_blank">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>וואטסאפ לירמי</span>
+  </a>
+
+  <script>
+  (function(){
+    // Countdown to 13:30 Asia/Jerusalem cutoff, Sun-Thu
+    var box=document.getElementById('cutoffBox'), t=document.getElementById('cutoffTimer');
+    function tick(){
+      var now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jerusalem'}));
+      var day=now.getDay(); // 0 Sun .. 6 Sat
+      var cutoff=new Date(now); cutoff.setHours(13,30,0,0);
+      if(day===5||day===6||now>=cutoff){
+        var next=new Date(now);
+        do{ next.setDate(next.getDate()+1); }while(next.getDay()===5||next.getDay()===6);
+        var names=['ראשון','שני','שלישי','רביעי','חמישי'];
+        box.innerHTML='הקו של היום נסגר · ההזמנה הבאה: יום '+names[next.getDay()]+' עד 13:30';
+        return;
+      }
+      var diff=cutoff-now, h=Math.floor(diff/3600000), m=Math.floor(diff%3600000/60000), sec=Math.floor(diff%60000/1000);
+      t.textContent=h+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+    }
+    tick(); setInterval(tick,1000);
+    // Calculator
+    var route=document.getElementById('calcRoute'), qty=document.getElementById('calcQty'),
+        size=document.getElementById('calcSize'), edge=document.getElementById('calcEdge'),
+        biz=document.getElementById('calcBiz'), sum=document.getElementById('calcSum');
+    function calc(){
+      var base=biz.checked?32:39, n=Math.max(1,parseInt(qty.value)||1);
+      var total=base+(n-1)*5;
+      if(size.value==='large') total+=10*n;
+      if(route.value==='jlm'&&edge.checked) total+=15;
+      sum.textContent=total+' ₪';
+    }
+    [route,qty,size,edge,biz].forEach(function(el){ el.addEventListener('input',calc); el.addEventListener('change',calc); });
+    calc();
+  })();
+  </script>
+</body>
+</html>

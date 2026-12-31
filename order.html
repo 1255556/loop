@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>הזמנת משלוח · Loop לופ</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23111315'/%3E%3Cpath d='M11 18C11 14.134 14.134 11 18 11H23.5' stroke='%23F97316' stroke-width='2.8' stroke-linecap='round' fill='none'/%3E%3Cpath d='M21 8.2L24.2 11L21 13.8' stroke='%23F97316' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M25 18C25 21.866 21.866 25 18 25H12.5' stroke='%23FFFFFF' stroke-width='2.8' stroke-linecap='round' fill='none'/%3E%3Cpath d='M15 27.8L11.8 25L15 22.2' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="הזמנת משלוח · Loop לופ" />
+  <meta property="og:description" content="טופס הזמנת משלוח מהיר בין ביתר עילית לירושלים ובית שמש · 39 ₪ פרטי / 32 ₪ עסקי · הזמנה עד 13:30." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Rubik:wght@500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #111315; --brand: #EA580C; --brand-hover: #C2410C;
+      --bg: #F7F6F2; --card: #FFFFFF; --text: #111315; --muted: #6E747E; --border: #E4E2DA;
+      --green: #15803D; --green-bg: #ECFDF5; --red: #DC2626; --red-bg: #FEF2F2;
+      --warn-bg: #FFF7ED; --warn-text: #9A3412; --radius: 12px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; font-family: 'Assistant', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); line-height: 1.44; padding-bottom: 105px; -webkit-font-smoothing: antialiased; }
+    h1, h2, .opt-price, .receipt-total, .total-val { font-family: 'Rubik', 'Assistant', sans-serif; }
+    .en-mark { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.04em; font-weight: 700; }
+
+    .top-nav { background: rgba(247,246,242,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 80; }
+    .nav-inner { max-width: 1420px; margin: 0 auto; padding: 11px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .nav-brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--navy); font-weight: 800; font-size: 23px; }
+    .nav-links { display: flex; align-items: center; gap: 16px; }
+    .nav-phone { text-decoration: none; color: var(--navy); font-weight: 700; font-size: 14px; }
+    .nav-back-btn { background: #fff; border: 1px solid var(--border); color: var(--navy); padding: 7px 14px; border-radius: 8px; text-decoration: none; font-size: 13.5px; font-weight: 700; }
+    .nav-back-btn:hover { border-color: var(--navy); }
+
+    header { background: var(--navy); color: #fff; padding: 15px 20px; }
+    .header-inner { max-width: 1420px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    header h1 { margin: 0 0 2px; font-size: 20px; font-weight: 700; }
+    header p { margin: 0; font-size: 13.5px; color: #C7CBD2; }
+    .cutoff-pill { background: #1E2126; border: 1px solid #343840; border-radius: 8px; padding: 7px 13px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; color: #F5F5F3; }
+    .cutoff-pill.after-cutoff { background: rgba(234, 88, 12, 0.22); border-color: #EA580C; }
+
+    .page-wrap { max-width: 1420px; margin: 16px auto 0; padding: 0 18px; }
+    .layout-grid { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    .main-col, .side-col { display: flex; flex-direction: column; gap: 12px; }
+    .card { background: var(--card); border-radius: var(--radius); padding: 16px 18px; border: 1px solid var(--border); }
+    .step-title { display: flex; align-items: center; gap: 9px; font-size: 15.5px; font-weight: 700; color: var(--navy); margin: 0 0 11px; }
+    .step-num { width: 22px; height: 22px; border-radius: 6px; background: var(--navy); color: #fff; font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    .top-controls-row { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: center; margin-bottom: 10px; }
+    .segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #EFECE5; padding: 4px; border-radius: 9px; }
+    .seg-btn { border: none; background: transparent; padding: 8px 10px; border-radius: 6px; font-family: inherit; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; }
+    .seg-btn.active { background: #fff; color: var(--navy); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+    .schedule-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: #FAF9F6; border: 1px solid var(--border); border-radius: 9px; padding: 7px 11px; }
+    .schedule-msg { font-size: 13.5px; font-weight: 700; color: var(--navy); }
+    .schedule-msg.warn { color: var(--brand); }
+    .date-picker-wrap { display: flex; align-items: center; gap: 7px; }
+    .date-picker-wrap input[type="date"] { width: auto; padding: 5px 9px; font-size: 13px; }
+
+    .biz-auth-box { background: #FAF9F6; border: 1px solid #D5D2C8; border-radius: 9px; padding: 11px 13px; margin-bottom: 10px; }
+    .biz-auth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 7px; }
+
+    .route-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .size-grid { display: grid; grid-template-columns: 1fr; gap: 7px; }
+    .route-card { display: flex; align-items: center; justify-content: space-between; border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 13px; background: #fff; gap: 8px; cursor: pointer; transition: border-color 0.12s; }
+    .route-card.active { border-color: var(--navy); background: #FAF9F6; box-shadow: inset 0 0 0 1px var(--navy); }
+    .route-card.coming-soon { border-style: dashed; background: #FAF9F6; cursor: default; opacity: 0.7; }
+    .soon-badge { background: #ECEAE3; color: #525760; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 6px; white-space: nowrap; }
+    .opt-main { font-weight: 700; font-size: 14.5px; color: var(--text); }
+    .opt-sub { font-size: 12.2px; color: var(--muted); margin-top: 1px; }
+    .route-right { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
+    .opt-price { font-weight: 700; font-size: 15px; color: var(--navy); white-space: nowrap; }
+
+    .qty-stepper { display: inline-flex; align-items: center; background: #fff; border: 1.5px solid #D1CEC4; border-radius: 8px; overflow: hidden; }
+    .route-card.active .qty-stepper { border-color: var(--navy); }
+    .qty-btn { width: 30px; height: 30px; border: none; background: #FAF9F6; color: var(--navy); font-size: 17px; font-weight: 700; cursor: pointer; }
+    .qty-val { min-width: 26px; text-align: center; font-weight: 700; font-size: 14px; color: var(--navy); }
+
+    .option-card { display: flex; align-items: center; justify-content: space-between; border: 1.5px solid var(--border); border-radius: 9px; padding: 9px 11px; cursor: pointer; background: #fff; gap: 6px; }
+    .option-card.selected { border-color: var(--navy); background: #FAF9F6; box-shadow: inset 0 0 0 1px var(--navy); }
+
+    .swap-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 9px 14px; flex-wrap: wrap; }
+    .dir-indicator { font-size: 14px; font-weight: 700; color: var(--navy); }
+    .swap-btn { background: #FAF9F6; color: var(--navy); border: 1.5px solid #D1CEC4; border-radius: 8px; padding: 6px 13px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .swap-btn:hover { border-color: var(--navy); }
+    .route-mismatch-banner { display: none; background: var(--red-bg); color: #991B1B; border: 1.5px solid #FCA5A5; border-radius: 9px; padding: 9px 12px; font-size: 13.5px; font-weight: 700; }
+    .route-mismatch-banner.show { display: block; }
+
+    .jlm-zone-box { background: #FAF9F6; border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; font-size: 12.5px; }
+    .jlm-zone-box.outer-active { background: var(--warn-bg); border-color: var(--brand); }
+    .jlm-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .jlm-pill-btn { border: 1px solid #D1CEC4; background: #fff; border-radius: 7px; padding: 5px 8px; font-family: inherit; font-size: 12.5px; font-weight: 700; color: #3F444C; cursor: pointer; }
+    .jlm-pill-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .jlm-pill-btn.active.outer { background: var(--brand); border-color: var(--brand); }
+
+    .addr-pair { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .street-row { display: grid; grid-template-columns: 2.3fr 1fr; gap: 8px; }
+    .apt-row { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 8px; }
+    .full { grid-column: 1 / -1; }
+    .field { display: flex; flex-direction: column; gap: 3px; position: relative; }
+    label { font-size: 12.5px; font-weight: 700; color: #3F444C; }
+    .req { color: var(--brand); margin-right: 2px; }
+    input, select { width: 100%; padding: 8px 10px; border: 1.5px solid #D5D2C8; border-radius: 8px; font-family: inherit; font-size: 14.5px; color: var(--text); background: #fff; }
+    input:focus, select:focus { outline: none; border-color: var(--navy); }
+    input.invalid, select.invalid { border-color: var(--red); background: var(--red-bg); }
+    input.valid-addr { border-color: var(--green); background: #F6FEF9; }
+    .field-err { font-size: 12px; color: var(--red); font-weight: 700; display: none; }
+    .field-err.show { display: block; }
+
+    .ac-list { position: absolute; top: 100%; left: 0; right: 0; z-index: 60; background: #fff; border: 1.5px solid var(--navy); border-top: none; border-radius: 0 0 8px 8px; max-height: 190px; overflow-y: auto; box-shadow: 0 10px 20px rgba(0,0,0,0.08); display: none; }
+    .ac-list.open { display: block; }
+    .ac-item { padding: 7px 10px; font-size: 14px; cursor: pointer; border-bottom: 1px solid #F2F0EA; }
+    .ac-item:hover { background: #FAF9F6; color: var(--brand); font-weight: 700; }
+
+    .addr-status { font-size: 12.5px; font-weight: 700; border-radius: 8px; padding: 6px 10px; margin-top: 2px; display: none; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .addr-status.show { display: flex; }
+    .addr-status.ok { background: var(--green-bg); color: #166534; border: 1px solid #BBF7D0; }
+    .addr-status.warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid #FED7AA; }
+    .addr-status.err { background: var(--red-bg); color: #991B1B; border: 1px solid #FECACA; }
+    .sugg-chip { background: #fff; border: 1px solid var(--brand); color: var(--brand); border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+
+    .check-row { display: flex; align-items: flex-start; gap: 8px; padding: 7px 10px; background: #FAF9F6; border: 1px solid var(--border); border-radius: 8px; margin-top: 7px; cursor: pointer; font-size: 13px; font-weight: 600; }
+    .check-row.terms-invalid { border-color: var(--red); background: var(--red-bg); }
+    .check-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--brand); margin: 2px 0 0; flex-shrink: 0; }
+    .terms-link { color: var(--navy); text-decoration: underline; font-weight: 700; cursor: pointer; }
+    .terms-details { display: none; font-size: 12.5px; color: #525760; background: #FAF9F6; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-top: 6px; line-height: 1.5; }
+    .terms-details.open { display: block; }
+
+    .pay-badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 5px; margin-right: 4px; background: #ECFDF5; color: #166534; }
+    .pay-badge.warn { background: var(--warn-bg); color: var(--warn-text); }
+
+    .multi-drop-bar { background: #FAF9F6; border: 1px solid #D5D2C8; border-radius: 9px; padding: 9px 10px; margin-bottom: 9px; font-size: 13px; color: var(--navy); }
+    .multi-hint { font-size: 12px; color: #166534; background: #ECFDF5; border: 1px solid #BBF7D0; border-radius: 7px; padding: 5px 8px; margin-top: 6px; font-weight: 700; }
+    .drop-subblock { border: 1px dashed #C8C5BA; border-radius: 10px; padding: 11px; margin-top: 9px; background: #FAF9F6; }
+    .drop-subblock h4 { margin: 0 0 8px; font-size: 13.5px; color: var(--navy); }
+
+    .receipt-box { background: #FAF9F6; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-top: 10px; }
+    .receipt-line { display: flex; justify-content: space-between; font-size: 13.5px; color: #3F444C; margin-bottom: 5px; gap: 8px; }
+    .receipt-line.discount { color: var(--green); font-weight: 700; }
+    .receipt-line.outer { color: var(--brand); font-weight: 700; }
+    .receipt-total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--border); padding-top: 9px; margin-top: 7px; font-weight: 800; color: var(--navy); font-size: 19px; }
+
+    .desktop-submit { display: none; width: 100%; margin-top: 11px; background: var(--brand); color: #fff; border: none; border-radius: 9px; padding: 13px 16px; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; transition: background 0.15s; }
+    .desktop-submit:hover:not(:disabled) { background: var(--brand-hover); }
+    .desktop-submit:disabled, .submit-btn:disabled { background: #A1A6AE; cursor: not-allowed; }
+
+    .sticky-footer { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); padding: 10px 16px; z-index: 50; }
+    .footer-inner { max-width: 600px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .total-box .total-label { font-size: 12px; color: var(--muted); }
+    .total-box .total-val { font-size: 21px; font-weight: 800; color: var(--navy); line-height: 1.1; }
+    .submit-btn { flex: 1; max-width: 240px; background: var(--brand); color: #fff; border: none; border-radius: 9px; padding: 12px 16px; font-family: inherit; font-size: 15.5px; font-weight: 700; cursor: pointer; }
+
+    .error-banner { display: none; background: var(--red-bg); color: #991B1B; border: 1px solid #FECACA; border-radius: 9px; padding: 9px 12px; font-size: 13.5px; font-weight: 700; margin-bottom: 10px; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(17,19,21,0.58); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #fff; border-radius: 14px; max-width: 500px; width: 100%; padding: 22px; max-height: 90vh; overflow-y: auto; border: 1px solid var(--border); }
+    .modal h2 { margin: 0 0 6px; color: var(--navy); font-size: 20px; }
+    .summary-pre { background: #FAF9F6; border: 1px solid var(--border); border-radius: 9px; padding: 12px; font-size: 13.5px; white-space: pre-wrap; margin: 12px 0; color: #1F2937; }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-wa { background: var(--brand); color: #fff; border: none; border-radius: 9px; padding: 11px; font-family: inherit; font-weight: 700; font-size: 14.5px; cursor: pointer; text-decoration:none; text-align:center; }
+    .btn-close { background: #EFECE5; color: var(--navy); border: none; border-radius: 9px; padding: 11px; font-family: inherit; font-weight: 700; font-size: 14.5px; cursor: pointer; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 680px) { .nav-phone { display: none; } .biz-auth-grid { grid-template-columns: 1fr; } }
+
+    @media (min-width: 960px) {
+      body { padding-bottom: 28px; }
+      .layout-grid { grid-template-columns: minmax(0, 1fr) 350px; gap: 16px; }
+      .side-col { position: sticky; top: 68px; }
+      .top-controls-row { grid-template-columns: 1.25fr 1fr; gap: 12px; }
+      .route-grid { grid-template-columns: repeat(3, 1fr); }
+      .size-grid { grid-template-columns: repeat(5, 1fr); }
+      .size-grid .option-card { flex-direction: column; align-items: flex-start; justify-content: space-between; min-height: 74px; padding: 9px 11px; }
+      .size-grid .opt-main { font-size: 13.5px; }
+      .size-grid .opt-sub { font-size: 11.5px; }
+      .size-grid .opt-price { font-size: 13.5px; margin-top: 3px; }
+      .addr-pair { grid-template-columns: 1fr 1fr; gap: 14px; }
+      .desktop-submit { display: block; }
+      .sticky-footer { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="./index.html"><svg width="44" height="44" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect width="36" height="36" rx="9" fill="#111315"/>
+  <path d="M11 18C11 14.134 14.134 11 18 11H23.5" stroke="#F97316" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M21 8.2L24.2 11L21 13.8" stroke="#F97316" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M25 18C25 21.866 21.866 25 18 25H12.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M15 27.8L11.8 25L15 22.2" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg><span class="en-mark">loop</span><span style="font-size:15px;color:var(--muted);font-weight:700;">לופ</span></a>
+      <div class="nav-links">
+        <a class="nav-phone" href="tel:0556722329">ירמי: 055-672-2329</a>
+        <a class="nav-back-btn" href="./index.html">← חזרה לדף הבית</a>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>הזמנת משלוח · Loop · לופ</h1>
+        <p>קו יומי א'–ה': ביתר עילית ↔ ירושלים · בית שמש · הזמנה עד 13:30 · איסוף 14:00–15:30 · מסירה עד 19:00</p>
+      </div>
+      <div class="cutoff-pill" id="cutoffPill"><span id="cutoffHeaderTxt">הזמנות עד 13:30 יוצאות היום</span></div>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <div id="errorBanner" class="error-banner">נא לתקן את השדות שסומנו באדום.</div>
+
+    <form id="orderForm" novalidate>
+      <div class="layout-grid">
+        <div class="main-col">
+          <!-- 1. Date, Customer Type & Routes (ALL HORIZONTAL ON DESKTOP!) -->
+          <div class="card">
+            <h2 class="step-title"><span class="step-num">1</span> מועד יציאה, סוג לקוח ויעד המשלוח</h2>
+
+            <div class="top-controls-row">
+              <div class="schedule-strip">
+                <div class="schedule-msg" id="scheduleMsg">קו פתוח לאיסוף היום (14:00–15:30)</div>
+                <div class="date-picker-wrap">
+                  <label for="pickupDate">תאריך:</label>
+                  <input id="pickupDate" type="date" />
+                </div>
+              </div>
+              <div class="segmented">
+                <button type="button" class="seg-btn active" data-type="private">לקוח פרטי (39 ₪)</button>
+                <button type="button" class="seg-btn" data-type="business">עסק קבוע (32 ₪ לכיוון)</button>
+              </div>
+            </div>
+            <div class="field-err" id="dateErr" style="margin:-4px 0 8px;"></div>
+
+            <div id="businessAuthWrap" class="biz-auth-box hidden">
+              <div style="font-size:12.5px; font-weight:700; color:var(--navy); margin-bottom:6px;">מחירון עסקים מיועד לעסקים רשומים עם מנוי / כרטיסייה:</div>
+              <div class="biz-auth-grid">
+                <div class="field">
+                  <label for="bizName">שם העסק <span class="req">*</span></label>
+                  <input id="bizName" type="text" placeholder="לדוגמה: אופטיקה ביתר" />
+                </div>
+                <div class="field">
+                  <label for="bizCode">קוד עסק קיים (אם יש)</label>
+                  <input id="bizCode" type="text" placeholder="לדוגמה: B104" />
+                </div>
+              </div>
+              <label class="check-row" id="bizNewRow" style="margin-top:0; background:#fff;">
+                <input type="checkbox" id="bizNewCheck" />
+                <span>עסק חדש — אשמח לפתוח מנוי/כרטיסייה עם ירמי (מחיר עסקי בכפוף לאישור טלפוני)</span>
+              </label>
+              <span class="field-err" id="bizAuthErr" style="margin-top:4px;">נא להזין קוד עסק קיים או לסמן הצטרפות כעסק חדש.</span>
+            </div>
+
+            <div class="route-grid" id="routeList">
+              <div class="route-card active" data-route="jerusalem" data-city="ירושלים" data-name="ביתר ↔ ירושלים" data-private="39" data-biz="32" data-qty="1">
+                <div><div class="opt-main">ביתר ↔ ירושלים</div><div class="opt-sub">קו יומי · קצוות +15 ₪</div></div>
+                <div class="route-right">
+                  <div class="opt-price">39 ₪</div>
+                  <div class="qty-stepper" onclick="event.stopPropagation()">
+                    <button type="button" class="qty-btn" data-delta="-1">−</button>
+                    <span class="qty-val">1</span>
+                    <button type="button" class="qty-btn" data-delta="1">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="route-card" data-route="bs" data-city="בית שמש" data-name="ביתר ↔ בית שמש" data-private="39" data-biz="32" data-qty="0">
+                <div><div class="opt-main">ביתר ↔ בית שמש</div><div class="opt-sub">קו יומי א'–ה' · כולל רמב&quot;ש</div></div>
+                <div class="route-right">
+                  <div class="opt-price">39 ₪</div>
+                  <div class="qty-stepper" onclick="event.stopPropagation()">
+                    <button type="button" class="qty-btn" data-delta="-1">−</button>
+                    <span class="qty-val">0</span>
+                    <button type="button" class="qty-btn" data-delta="1">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="route-card coming-soon" aria-disabled="true">
+                <div><div class="opt-main" style="color:#64748b;">ביתר ↔ בני ברק</div><div class="opt-sub">ייפתח בשלב ההתרחבות</div></div>
+                <span class="soon-badge">בקרוב</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Sizes — 1 SINGLE HORIZONTAL ROW OF 5 ON DESKTOP! -->
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px;">
+              <h2 class="step-title" style="margin:0;"><span class="step-num">2</span> גודל וסוג החבילה</h2>
+              <span style="font-size:12px; color:var(--muted);">גדלים שונים לאותה כתובת? בוחרים את הגודל הגדול ביותר (+5/+10 ₪ לנוספת)</span>
+            </div>
+            <div class="size-grid" id="sizeList">
+              <div class="option-card selected" data-size="מעטפה / מסמכים" data-extra="0" data-sameadd="5">
+                <div><div class="opt-main">מעטפה / מסמכים</div><div class="opt-sub">עד 0.5 ק&quot;ג · נוספת +5 ₪</div></div>
+                <div class="opt-price">כלול</div>
+              </div>
+              <div class="option-card" data-size="שקית / חבילה קטנה" data-extra="0" data-sameadd="5">
+                <div><div class="opt-main">שקית / חבילה קטנה</div><div class="opt-sub">עד 2 ק&quot;ג · נוספת +5 ₪</div></div>
+                <div class="opt-price">כלול</div>
+              </div>
+              <div class="option-card" data-size="קופסה בינונית (עד 5 ק&quot;ג)" data-extra="0" data-sameadd="5">
+                <div><div class="opt-main">קופסה בינונית</div><div class="opt-sub">עד 5 ק&quot;ג · נוספת +5 ₪</div></div>
+                <div class="opt-price">כלול</div>
+              </div>
+              <div class="option-card" data-size="קרטון גדול (5–12 ק&quot;ג)" data-extra="12" data-sameadd="10">
+                <div><div class="opt-main">קרטון גדול</div><div class="opt-sub">5–12 ק&quot;ג · נוסף +10 ₪</div></div>
+                <div class="opt-price">+12 ₪</div>
+              </div>
+              <div class="option-card" data-size="חריג / נפח גדול (12+ ק&quot;ג)" data-extra="25" data-sameadd="15">
+                <div><div class="opt-main">חריג (12+ ק&quot;ג)</div><div class="opt-sub">נפח גדול · נוסף +15 ₪</div></div>
+                <div class="opt-price">+25 ₪</div>
+              </div>
+            </div>
+            <label class="check-row">
+              <input type="checkbox" id="fragile" />
+              <span>חבילה עדינה / שבירה (פאה, שמלה, מעבדה, זכוכית)</span>
+            </label>
+          </div>
+
+          <!-- Swap Direction + Route Sync Warning -->
+          <div class="swap-bar">
+            <div class="dir-indicator" id="dirIndicator">כיוון המשלוח: מביתר עילית ← לירושלים</div>
+            <button type="button" class="swap-btn" id="swapDirBtn">⇄ החלף כיוון (מעביר כתובות)</button>
+          </div>
+          <div class="route-mismatch-banner" id="routeMismatchBanner"></div>
+
+          <!-- 3 & 4. Addresses — SIDE BY SIDE HORIZONTALLY ON DESKTOP! -->
+          <div class="addr-pair">
+            <div class="card">
+              <h2 class="step-title"><span class="step-num">3</span> כתובת איסוף</h2>
+              <div class="form-grid">
+                <div class="field"><label for="senderName">שם השולח <span class="req">*</span></label><input id="senderName" type="text" required placeholder="ישראל ישראלי" /></div>
+                <div class="field"><label for="senderPhone">טלפון השולח <span class="req">*</span></label><input id="senderPhone" type="tel" dir="ltr" required placeholder="05X-XXXXXXX" /><span class="field-err" id="senderPhoneErr">טלפון ישראלי לא תקין</span></div>
+                <div class="field full">
+                  <label for="pickupCity">עיר איסוף <span class="req">*</span></label>
+                  <select id="pickupCity" required>
+                    <option value="ביתר עילית" selected>ביתר עילית</option>
+                    <option value="ירושלים">ירושלים</option>
+                    <option value="בית שמש">בית שמש</option>
+                  </select>
+                </div>
+                <div class="full street-row">
+                  <div class="field">
+                    <label for="pickupStreet">שם רחוב <span class="req">*</span></label>
+                    <input id="pickupStreet" type="text" autocomplete="off" required placeholder="התחל להקליד: רבי עקיבא..." />
+                    <div class="ac-list" id="pickupAc"></div>
+                  </div>
+                  <div class="field"><label for="pickupNum">מס' בית <span class="req">*</span></label><input id="pickupNum" type="text" required placeholder="14" /></div>
+                </div>
+                <div class="full"><div class="addr-status" id="pickupStatus"></div></div>
+
+                <div class="full jlm-zone-box hidden" id="pickupJlmBox">
+                  <div id="pickupJlmLabel"><strong>אזור בירושלים:</strong> מרכז ושכונות הקו (קצוות מזוהים אוטומטית +15 ₪)</div>
+                  <div class="jlm-pills">
+                    <button type="button" class="jlm-pill-btn active" data-jlm="pickup" data-zone="core">מרכז ושכונות (כלול)</button>
+                    <button type="button" class="jlm-pill-btn outer" data-jlm="pickup" data-zone="outer">קצוות (+15 ₪)</button>
+                  </div>
+                </div>
+
+                <div class="full">
+                  <label class="check-row" style="margin-top:0; padding:5px 8px; font-size:12px;">
+                    <input type="checkbox" id="pickupGround" />
+                    <span>בית פרטי / כניסה מהרחוב (ללא קומה ודירה)</span>
+                  </label>
+                </div>
+                <div class="full apt-row" id="pickupAptRow">
+                  <div class="field"><label for="pickupEnt">כניסה</label><input id="pickupEnt" type="text" placeholder="א' / ב'" /></div>
+                  <div class="field"><label for="pickupFloor">קומה <span class="req">*</span></label><input id="pickupFloor" type="text" required placeholder="2 / קרקע" /></div>
+                  <div class="field"><label for="pickupApt">דירה / חנות <span class="req">*</span></label><input id="pickupApt" type="text" required placeholder="5 / חנות" /></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="step-title"><span class="step-num">4</span> כתובת מסירה</h2>
+
+              <div id="multiDropBar" class="multi-drop-bar hidden">
+                <div style="font-weight:700; margin-bottom:5px;">בחרת <span id="multiCountLabel">2</span> חבילות — לאן למסור?</div>
+                <div class="segmented" id="dropModeSeg">
+                  <button type="button" class="seg-btn active" data-dropmode="same">אותה כתובת (מוזל!)</button>
+                  <button type="button" class="seg-btn" data-dropmode="separate">כתובות נפרדות</button>
+                </div>
+                <div id="multiSameHint" class="multi-hint">ראשונה מחיר מלא, כל חבילה נוספת לאותו יעד רק +5 ₪ (או +10 ₪ לקרטון גדול)!</div>
+              </div>
+
+              <div id="singleDropWrap">
+                <div class="form-grid">
+                  <div class="field"><label for="recvName">שם המקבל <span class="req">*</span></label><input id="recvName" type="text" required placeholder="שם מלא / שם עסק" /></div>
+                  <div class="field"><label for="recvPhone">טלפון המקבל <span class="req">*</span></label><input id="recvPhone" type="tel" dir="ltr" required placeholder="05X-XXXXXXX" /><span class="field-err" id="recvPhoneErr">טלפון ישראלי לא תקין</span></div>
+                  <div class="field full">
+                    <label for="dropCity">עיר מסירה <span class="req">*</span></label>
+                    <select id="dropCity" required>
+                      <option value="ירושלים" selected>ירושלים</option>
+                      <option value="בית שמש">בית שמש</option>
+                      <option value="ביתר עילית">ביתר עילית</option>
+                    </select>
+                  </div>
+                  <div class="full street-row">
+                    <div class="field">
+                      <label for="dropStreet">שם רחוב <span class="req">*</span></label>
+                      <input id="dropStreet" type="text" autocomplete="off" required placeholder="התחל להקליד: מלכי ישראל..." />
+                      <div class="ac-list" id="dropAc"></div>
+                    </div>
+                    <div class="field"><label for="dropNum">מס' בית <span class="req">*</span></label><input id="dropNum" type="text" required placeholder="22" /></div>
+                  </div>
+                  <div class="full"><div class="addr-status" id="dropStatus"></div></div>
+
+                  <div class="full jlm-zone-box" id="dropJlmBox">
+                    <div id="dropJlmLabel"><strong>אזור בירושלים:</strong> מרכז ושכונות הקו (קצוות מזוהים אוטומטית +15 ₪)</div>
+                    <div class="jlm-pills">
+                      <button type="button" class="jlm-pill-btn active" data-jlm="drop" data-zone="core">מרכז ושכונות (כלול)</button>
+                      <button type="button" class="jlm-pill-btn outer" data-jlm="drop" data-zone="outer">קצוות (+15 ₪)</button>
+                    </div>
+                  </div>
+
+                  <div class="full">
+                    <label class="check-row" style="margin-top:0; padding:5px 8px; font-size:12px;">
+                      <input type="checkbox" id="dropGround" />
+                      <span>בית פרטי / כניסה מהרחוב (ללא קומה ודירה)</span>
+                    </label>
+                  </div>
+                  <div class="full apt-row" id="dropAptRow">
+                    <div class="field"><label for="dropEnt">כניסה</label><input id="dropEnt" type="text" placeholder="א' / ב'" /></div>
+                    <div class="field"><label for="dropFloor">קומה <span class="req">*</span></label><input id="dropFloor" type="text" required placeholder="1 / קרקע" /></div>
+                    <div class="field"><label for="dropApt">דירה / חנות <span class="req">*</span></label><input id="dropApt" type="text" required placeholder="3 / חנות" /></div>
+                  </div>
+                  <div class="field full"><label for="notes">הערה לנהג (אופציונלי)</label><input id="notes" type="text" placeholder="להניח ליד הדלת / להתקשר 5 דק' לפני" /></div>
+                </div>
+              </div>
+
+              <div id="separateDropsWrap" class="hidden"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Summary Column -->
+        <div class="side-col">
+          <div class="card">
+            <h2 class="step-title"><span class="step-num">5</span> תשלום וסיכום הזמנה</h2>
+
+            <div class="route-grid" style="grid-template-columns:1fr;" id="payPrivate">
+              <div class="option-card selected" data-pay="אשראי / ביט (תשלום מאובטח מראש)" data-fee="0">
+                <div><div class="opt-main">כרטיס אשראי / ביט <span class="pay-badge">מומלץ</span></div><div class="opt-sub">קישור תשלום אחד מהיר מראש</div></div>
+                <div class="opt-price">0 ₪</div>
+              </div>
+              <div class="option-card" data-pay="מזומן באיסוף" data-fee="5">
+                <div><div class="opt-main">מזומן לנהג <span class="pay-badge warn">+5 ₪</span></div><div class="opt-sub">דמי גבייה (סכום מדויק)</div></div>
+                <div class="opt-price">+5 ₪</div>
+              </div>
+            </div>
+
+            <div class="route-grid hidden" style="grid-template-columns:1fr;" id="payBiz">
+              <div class="option-card selected" data-pay="חיוב חודשי מרוכז (סוף חודש)" data-fee="0">
+                <div><div class="opt-main">חשבון חודשי מרוכז <span class="pay-badge">עסקים</span></div><div class="opt-sub">חשבונית מסודרת בסוף החודש</div></div>
+                <div class="opt-price">חודשי</div>
+              </div>
+              <div class="option-card" data-pay="ניכוי מכרטיסיית עסק" data-fee="0">
+                <div><div class="opt-main">כרטיסיית משלוחים מראש</div><div class="opt-sub">32 ₪ לכיוון · מתעדכן אוטומטית</div></div>
+                <div class="opt-price">כרטיסייה</div>
+              </div>
+            </div>
+
+            <div class="receipt-box">
+              <div id="recItems"></div>
+              <div class="receipt-line outer" id="recOuterRow" style="display:none;"><span id="recOuterLabel">תוספת קצוות ירושלים</span><strong id="recOuterVal">+15 ₪</strong></div>
+              <div class="receipt-line" id="recFeeRow" style="display:none;"><span>דמי גבייה במזומן</span><strong>+5 ₪</strong></div>
+              <div class="receipt-total">
+                <span>סה&quot;כ (<span id="totalParcelsBadge">1 חבילה</span>)</span>
+                <span id="desktopTotal">39 ₪</span>
+              </div>
+            </div>
+
+            <label class="check-row" id="termsRow">
+              <input type="checkbox" id="termsCheck" />
+              <span>אני מאשר/ת את <span class="terms-link" id="toggleTermsBtn">תנאי המשלוח והאחריות</span> <span class="req">*</span></span>
+            </label>
+            <div class="terms-details" id="termsDetails">
+              <strong>תקנון קצר · Loop · לופ:</strong><br/>
+              • אחריות על אובדן/נזק מוגבלת עד <strong>300 ₪</strong> למשלוח רגיל.<br/>
+              • אין לשלוח מזומן, תכשיטים או חפצים יקרי ערך ללא תיאום מראש.<br/>
+              • הקו פועל א'–ה' (הזמנות עד 13:30 · איסוף 14:00–15:30 · מסירה עד 19:00 · שומר שבת).
+            </div>
+
+            <button type="button" class="desktop-submit" id="desktopSubmitBtn">שליחת הזמנה ←</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="sticky-footer">
+    <div class="footer-inner">
+      <div class="total-box"><div class="total-label">סה&quot;כ (<span id="mobParcels">1</span> חבילה)</div><div class="total-val" id="totalDisplay">39 ₪</div></div>
+      <button type="button" class="submit-btn" id="submitBtn">שליחת הזמנה ←</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h2>ההזמנה מאומתת ומוכנה לשליחה</h2>
+      <div style="font-size:13.5px; color:#4b5563;">אפשר לשלוח עכשיו ישירות לוואטסאפ של ירמי בלחיצה אחת או להעתיק את הסיכום:</div>
+      <div class="summary-pre" id="summaryText"></div>
+      <div class="modal-actions">
+        <a class="btn-wa" id="sendWaBtn" href="#" target="_blank">שלח לירמי בוואטסאפ</a>
+        <button type="button" class="btn-close" id="copyBtn">העתק סיכום</button>
+      </div>
+      <button type="button" class="btn-close" id="closeModalBtn" style="width:100%; margin-top:8px;">סגירה</button>
+    </div>
+  </div>
+
+  <script>
+    const CUTOFF_HOUR = 13;
+    const CUTOFF_MIN = 30;
+    const OUTER_JLM_FEE = 15;
+    const CITY_PRICES = {
+      'ירושלים': { priv: 39, biz: 32, route: 'jerusalem', name: 'ביתר ↔ ירושלים' },
+      'בית שמש': { priv: 39, biz: 32, route: 'bs',        name: 'ביתר ↔ בית שמש' }
+    };
+
+    let STREETS_DB = {};
+    let OUTER_JLM_MAP = {};
+    let OUTER_NORM_MAP = {};
+    let MIN_VALID_YMD = '';
+    let customerType = 'private';
+    let dropMode = 'same';
+    let prevDropMode = 'same';
+    let selectedSizeEl = document.querySelector('#sizeList .option-card.selected');
+    let selectedPayPrivateEl = document.querySelector('#payPrivate .option-card.selected');
+    let selectedPayBizEl = document.querySelector('#payBiz .option-card.selected');
+
+    const jlmZone = { pickup: 'core', drop: 'core' };
+    const sepZones = {};
+    const addrState = {
+      pickup: { valid: false, streetOk: false, mapVerified: false, lat: null, lon: null, outerJlm: false },
+      drop:   { valid: false, streetOk: false, mapVerified: false, lat: null, lon: null, outerJlm: false }
+    };
+    const verifiers = {};
+
+    function normStreetKey(s) {
+      return (s || '').replace(/["״''׳`]/g, '').replace(/[-–—]/g, ' ')
+        .replace(/^(רחוב|רח|שדרות|שד|ש|דרך|סמטת|כיכר|מעלה|משעול)\s+/g, '')
+        .replace(/נווה/g, 'נוה').replace(/\s+/g, ' ').trim();
+    }
+    function lookupOuterJlmStreet(street) {
+      if (!street) return null;
+      if (OUTER_JLM_MAP[street]) return OUTER_JLM_MAP[street];
+      const nk = normStreetKey(street);
+      if (OUTER_NORM_MAP[nk]) return OUTER_NORM_MAP[nk];
+      if (/נוו?ה יעקב|שאדיקר/.test(street)) return 'נווה יעקב';
+      if (/פסגת זאב/.test(street)) return 'פסגת זאב';
+      if (/עין כרם/.test(street)) return 'עין כרם';
+      if (/גילה/.test(street)) return 'גילה';
+      if (/הר חומה|חומת שמואל/.test(street)) return 'הר חומה';
+      if (/ארמון הנציב/.test(street)) return 'ארמון הנציב';
+      return null;
+    }
+    function detectOuterJlmGps(lat, lon) {
+      const la = Number(lat), lo = Number(lon);
+      if (isNaN(la) || isNaN(lo)) return null;
+      if (la > 31.818) return 'נווה יעקב / פסגת זאב';
+      if (la < 31.742) return 'גילה / הר חומה / ארמון הנציב';
+      if (lo < 35.168) return 'עין כרם';
+      return null;
+    }
+    function expandForNominatim(st) {
+      return (st || '').replace(/^שד\s+/, 'שדרות ').replace(/^ש\s+/, 'שדרות ').replace(/^רח\s+/, 'רחוב ').replace(/נוה יעקב/g, 'נווה יעקב');
+    }
+
+    function setJlmZone(side, zone, reasonText) {
+      if (side === 'pickup' || side === 'drop') {
+        jlmZone[side] = zone;
+        const box = document.getElementById(side + 'JlmBox');
+        const lbl = document.getElementById(side + 'JlmLabel');
+        if (box) {
+          box.classList.toggle('outer-active', zone === 'outer');
+          box.querySelectorAll('.jlm-pill-btn').forEach(b => b.classList.toggle('active', b.dataset.zone === zone));
+        }
+        if (lbl && reasonText) lbl.innerHTML = reasonText;
+      } else if (side.startsWith('sep_')) {
+        sepZones[side] = zone;
+        const blk = document.querySelector('[data-sepkey="' + side + '"]');
+        if (blk) {
+          const box = blk.querySelector('.sd-jlm-box'), lbl = blk.querySelector('.sd-jlm-lbl');
+          if (box) {
+            box.classList.toggle('outer-active', zone === 'outer');
+            box.querySelectorAll('.sd-jlm-btn').forEach(b => b.classList.toggle('active', b.dataset.zone === zone));
+          }
+          if (lbl && reasonText) lbl.innerHTML = reasonText;
+        }
+      }
+      updatePrices();
+    }
+
+    document.querySelectorAll('.jlm-pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const side = btn.dataset.jlm, z = btn.dataset.zone;
+        if (!side) return;
+        if (z === 'core' && addrState[side] && addrState[side].outerJlm) {
+          setJlmZone(side, 'outer', '📍 הכתובת זוהתה בשכונת קצה — תוספת +15 ₪ קבועה לאזור זה');
+          return;
+        }
+        setJlmZone(side, z, z === 'outer' ? '<strong>אזור בירושלים:</strong> שכונת קצה (+15 ₪)' : '<strong>אזור בירושלים:</strong> מרכז ושכונות הקו (כלול)');
+      });
+    });
+
+    function syncJlmBoxesVisibility() {
+      const pIsJlm = document.getElementById('pickupCity').value === 'ירושלים';
+      const dIsJlm = document.getElementById('dropCity').value === 'ירושלים';
+      document.getElementById('pickupJlmBox').classList.toggle('hidden', !pIsJlm);
+      document.getElementById('dropJlmBox').classList.toggle('hidden', !dIsJlm);
+      if (!pIsJlm) jlmZone.pickup = 'core';
+      if (!dIsJlm) jlmZone.drop = 'core';
+    }
+
+    function bindGroundToggle(chkId, rowId) {
+      const chk = document.getElementById(chkId), row = document.getElementById(rowId);
+      const sync = () => row.classList.toggle('hidden', chk.checked);
+      chk.addEventListener('change', sync);
+      sync();
+    }
+    bindGroundToggle('pickupGround', 'pickupAptRow');
+    bindGroundToggle('dropGround', 'dropAptRow');
+
+    const HE_DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+    function toYMD(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+    function nextBusinessDay(d) { const res = new Date(d.getTime()); while (res.getDay() === 5 || res.getDay() === 6) res.setDate(res.getDate() + 1); return res; }
+    function validateDateInput() {
+      const dateInput = document.getElementById('pickupDate'), err = document.getElementById('dateErr'), msg = document.getElementById('scheduleMsg');
+      const val = dateInput.value;
+      if (!val) { err.textContent = 'נא לבחור תאריך איסוף.'; err.classList.add('show'); dateInput.classList.add('invalid'); return false; }
+      if (val < MIN_VALID_YMD) {
+        const md = new Date(MIN_VALID_YMD + 'T12:00:00');
+        err.textContent = 'התאריך שנבחר עבר או שאחרי 13:30 — התאריך הקרוב הוא יום ' + HE_DAYS[md.getDay()] + ' (' + md.getDate() + '.' + (md.getMonth() + 1) + ').';
+        err.classList.add('show'); dateInput.classList.add('invalid'); return false;
+      }
+      const chosen = new Date(val + 'T12:00:00'), cdow = chosen.getDay();
+      if (cdow === 5 || cdow === 6) { err.textContent = 'אין קו משלוחים בשישי/שבת — נא לבחור א\'–ה\'.'; err.classList.add('show'); dateInput.classList.add('invalid'); return false; }
+      err.classList.remove('show'); dateInput.classList.remove('invalid');
+      msg.classList.remove('warn');
+      msg.textContent = '📅 איסוף: יום ' + HE_DAYS[cdow] + ' (' + chosen.getDate() + '.' + (chosen.getMonth() + 1) + ') · 14:00–15:30';
+      return true;
+    }
+    function initScheduleClock() {
+      const now = new Date();
+      const ilParts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Jerusalem', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false
+      }).formatToParts(now);
+      const getP = t => Number(ilParts.find(p => p.type === t)?.value || 0);
+      const ilHour = getP('hour'), ilMin = getP('minute');
+      let target = new Date(getP('year'), getP('month') - 1, getP('day'));
+      const dow = target.getDay();
+      let isAfterCutoff = false;
+      if (dow === 5 || dow === 6) { target = nextBusinessDay(target); isAfterCutoff = true; }
+      else if (ilHour > CUTOFF_HOUR || (ilHour === CUTOFF_HOUR && ilMin >= CUTOFF_MIN)) { target.setDate(target.getDate() + 1); target = nextBusinessDay(target); isAfterCutoff = true; }
+      MIN_VALID_YMD = toYMD(target);
+      const dateInput = document.getElementById('pickupDate');
+      dateInput.min = MIN_VALID_YMD; dateInput.value = MIN_VALID_YMD;
+      const dayName = HE_DAYS[target.getDay()], dStr = target.getDate() + '.' + (target.getMonth() + 1);
+      if (isAfterCutoff) {
+        document.getElementById('cutoffPill').classList.add('after-cutoff');
+        document.getElementById('cutoffHeaderTxt').textContent = 'הקו של היום נסגר ב-13:30 · הזמנות ליום ' + dayName + ' (' + dStr + ')';
+        document.getElementById('scheduleMsg').classList.add('warn');
+        document.getElementById('scheduleMsg').textContent = '⏰ אחרי 13:30 — שובץ ליום ' + dayName + ' (' + dStr + ')';
+      } else {
+        document.getElementById('cutoffHeaderTxt').textContent = 'פתוח לקו היום! הזמנה עד 13:30 · מסירה עד 19:00';
+        document.getElementById('scheduleMsg').textContent = '✅ קו היום פתוח (יום ' + dayName + ' ' + dStr + ')';
+      }
+      dateInput.addEventListener('change', validateDateInput);
+      dateInput.addEventListener('input', validateDateInput);
+    }
+    initScheduleClock();
+
+    function isValidIsraeliPhone(raw) {
+      const d = (raw || '').replace(/[\s\-().+]/g, '');
+      const local = d.startsWith('972') ? '0' + d.slice(3) : d;
+      return /^05\d{8}$/.test(local) || /^0[23489]\d{7}$/.test(local) || /^07\d{8}$/.test(local);
+    }
+    function bindPhoneCheck(inputEl, errEl) {
+      const run = () => {
+        const v = inputEl.value.trim();
+        if (!v) { inputEl.classList.remove('invalid', 'valid-addr'); if (errEl) errEl.classList.remove('show'); return; }
+        if (isValidIsraeliPhone(v)) { inputEl.classList.remove('invalid'); inputEl.classList.add('valid-addr'); if (errEl) errEl.classList.remove('show'); }
+        else { inputEl.classList.remove('valid-addr'); inputEl.classList.add('invalid'); if (errEl) errEl.classList.add('show'); }
+      };
+      inputEl.addEventListener('blur', run);
+      inputEl.addEventListener('input', () => { if (isValidIsraeliPhone(inputEl.value.trim())) run(); });
+    }
+    bindPhoneCheck(document.getElementById('senderPhone'), document.getElementById('senderPhoneErr'));
+    bindPhoneCheck(document.getElementById('recvPhone'), document.getElementById('recvPhoneErr'));
+
+    document.getElementById('toggleTermsBtn').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); document.getElementById('termsDetails').classList.toggle('open'); });
+    document.getElementById('termsCheck').addEventListener('change', () => document.getElementById('termsRow').classList.remove('terms-invalid'));
+
+    function checkCityPairValid(pCity, dCity) {
+      if (pCity === dCity) return 'עיר האיסוף ועיר המסירה זהות (' + pCity + ') — הקו פועל בין ביתר עילית לירושלים ובית שמש.';
+      if (pCity !== 'ביתר עילית' && dCity !== 'ביתר עילית') {
+        return '⚠️ הקו שלנו מחבר את ביתר עילית לירושלים ובית שמש — לפחות כתובת אחת חייבת להיות בביתר עילית (לא ' + pCity + ' ↔ ' + dCity + ').';
+      }
+      return null;
+    }
+    function getOtherCity(pCity, dCity) { return pCity === 'ביתר עילית' ? dCity : pCity; }
+
+    function syncRouteFromCities() {
+      const pCity = document.getElementById('pickupCity').value, dCity = document.getElementById('dropCity').value;
+      const banner = document.getElementById('routeMismatchBanner');
+      const items = getSelectedRoutes(), totalQty = items.reduce((s, x) => s + x.qty, 0);
+      if (dropMode === 'same' || totalQty <= 1) {
+        const err = checkCityPairValid(pCity, dCity);
+        if (err) { banner.textContent = err; banner.classList.add('show'); }
+        else {
+          banner.classList.remove('show');
+          const other = getOtherCity(pCity, dCity), targetRoute = CITY_PRICES[other]?.route;
+          if (targetRoute && totalQty > 0) {
+            const curCard = document.querySelector('#routeList .route-card[data-route="' + targetRoute + '"]');
+            if (items.length === 1 && items[0].route !== targetRoute && curCard) {
+              const q = items[0].qty;
+              document.querySelectorAll('#routeList .route-card[data-route]').forEach(c => { c.dataset.qty = c.dataset.route === targetRoute ? q : 0; });
+            }
+          }
+        }
+      } else banner.classList.remove('show');
+    }
+
+    function updateDirectionLabel() {
+      const pCity = document.getElementById('pickupCity').value, dCity = document.getElementById('dropCity').value;
+      document.getElementById('dirIndicator').textContent = 'כיוון המשלוח: מ' + pCity + ' ← ל' + dCity;
+      syncJlmBoxesVisibility();
+      syncRouteFromCities();
+      updatePrices();
+    }
+
+    document.getElementById('swapDirBtn').addEventListener('click', () => {
+      [['senderName','recvName'],['senderPhone','recvPhone'],['pickupCity','dropCity'],['pickupStreet','dropStreet'],['pickupNum','dropNum'],['pickupEnt','dropEnt'],['pickupFloor','dropFloor'],['pickupApt','dropApt']].forEach(([a,b]) => {
+        const elA = document.getElementById(a), elB = document.getElementById(b);
+        const tmp = elA.value; elA.value = elB.value; elB.value = tmp;
+      });
+      const gA = document.getElementById('pickupGround'), gB = document.getElementById('dropGround');
+      const gTmp = gA.checked; gA.checked = gB.checked; gB.checked = gTmp;
+      document.getElementById('pickupAptRow').classList.toggle('hidden', gA.checked);
+      document.getElementById('dropAptRow').classList.toggle('hidden', gB.checked);
+      const zTmp = jlmZone.pickup, lblA = document.getElementById('pickupJlmLabel').innerHTML, lblB = document.getElementById('dropJlmLabel').innerHTML;
+      jlmZone.pickup = jlmZone.drop; jlmZone.drop = zTmp;
+      document.getElementById('pickupJlmLabel').innerHTML = lblB; document.getElementById('dropJlmLabel').innerHTML = lblA;
+      syncJlmBoxesVisibility();
+      setJlmZone('pickup', jlmZone.pickup); setJlmZone('drop', jlmZone.drop);
+      if (verifiers.pickup) verifiers.pickup();
+      if (verifiers.drop) verifiers.drop();
+      updateDirectionLabel();
+    });
+
+    document.getElementById('pickupCity').addEventListener('change', () => { updateDirectionLabel(); if (verifiers.pickup) verifiers.pickup(); });
+    document.getElementById('dropCity').addEventListener('change', () => { updateDirectionLabel(); if (verifiers.drop) verifiers.drop(); });
+
+    fetch('./streets.json')
+      .then(r => r.json())
+      .then(db => {
+        OUTER_JLM_MAP = db._outer_jlm || {};
+        OUTER_NORM_MAP = {};
+        Object.keys(OUTER_JLM_MAP).forEach(k => { OUTER_NORM_MAP[normStreetKey(k)] = OUTER_JLM_MAP[k]; });
+        STREETS_DB = db;
+      }).catch(() => { STREETS_DB = {}; });
+
+    function normHe(s) { return (s || '').replace(/["״''׳`]/g, '').replace(/[-–—]/g, ' ').replace(/^רחוב\s+/g, '').replace(/^רח\s+/g, '').replace(/\s+/g, ' ').trim(); }
+    function levenshtein(a, b) {
+      const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+      const dp = Array.from({length: m + 1}, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i; for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) dp[i][j] = Math.min(dp[i-1][j]+1, dp[i][j-1]+1, dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+      return dp[m][n];
+    }
+    function findSuggestions(city, rawInput, max = 4) {
+      const list = STREETS_DB[city] || [], q = normHe(rawInput); if (!q) return [];
+      const scored = [];
+      for (const st of list) {
+        const ns = normHe(st); if (ns === q) return [st];
+        if (ns.includes(q)) scored.push({ st, score: ns.startsWith(q) ? 0 : 1 });
+        else { const d = levenshtein(q, ns); if (d <= Math.max(2, Math.floor(Math.min(q.length, ns.length) * 0.4))) scored.push({ st, score: 2 + d }); }
+      }
+      scored.sort((a, b) => a.score - b.score || a.st.length - b.st.length);
+      return scored.slice(0, max).map(x => x.st);
+    }
+
+    const nomTimers = {};
+    function setupAddressVerifier(key, cityEl, streetEl, numEl, acEl, statusEl) {
+      if (!addrState[key]) addrState[key] = { valid: false, streetOk: false, mapVerified: false, lat: null, lon: null, outerJlm: false };
+      function applyJlmOuterCheck(city, stName) {
+        if (city !== 'ירושלים') { addrState[key].outerJlm = false; return null; }
+        const localOuter = lookupOuterJlmStreet(stName);
+        if (localOuter) {
+          addrState[key].outerJlm = true;
+          setJlmZone(key, 'outer', '📍 זוהתה אוטומטית שכונת קצה (<strong>' + localOuter + '</strong>) — תוספת +15 ₪');
+          return localOuter;
+        } else {
+          addrState[key].outerJlm = false;
+          setJlmZone(key, 'core', '✅ זוהה אוטומטית: <strong>ירושלים מרכז ושכונות הקו</strong> (ללא תוספת)');
+          return null;
+        }
+      }
+      function renderAc() {
+        const city = cityEl.value, val = streetEl.value.trim(), list = STREETS_DB[city] || [];
+        if (val.length < 1 || !list.length) { acEl.classList.remove('open'); return; }
+        const nq = normHe(val);
+        const matches = list.filter(s => normHe(s).includes(nq)).sort((a, b) => (normHe(a).startsWith(nq) ? 0 : 1) - (normHe(b).startsWith(nq) ? 0 : 1)).slice(0, 8);
+        if (!matches.length || (matches.length === 1 && normHe(matches[0]) === nq)) { acEl.classList.remove('open'); return; }
+        acEl.innerHTML = matches.map(m => '<div class="ac-item">' + m + '</div>').join('');
+        acEl.classList.add('open');
+        acEl.querySelectorAll('.ac-item').forEach(item => {
+          item.addEventListener('mousedown', e => { e.preventDefault(); streetEl.value = item.textContent; acEl.classList.remove('open'); validateNow(); numEl.focus(); });
+        });
+      }
+      function validateNow() {
+        const city = cityEl.value, rawSt = streetEl.value.trim(), num = numEl.value.trim(), list = STREETS_DB[city] || [];
+        if (!rawSt) {
+          statusEl.className = 'addr-status'; streetEl.classList.remove('valid-addr', 'invalid');
+          addrState[key] = { valid: false, streetOk: false, mapVerified: false, lat: null, lon: null, outerJlm: false };
+          return;
+        }
+        const nq = normHe(rawSt), exact = list.find(s => normHe(s) === nq);
+        if (exact) {
+          if (streetEl.value !== exact) streetEl.value = exact;
+          streetEl.classList.remove('invalid'); streetEl.classList.add('valid-addr');
+          addrState[key].streetOk = true;
+          const outerFound = applyJlmOuterCheck(city, exact);
+          const outerTag = outerFound ? (' · קצה: ' + outerFound + ' (+15 ₪)') : '';
+          if (!num) {
+            addrState[key].valid = false;
+            statusEl.className = 'addr-status show warn';
+            statusEl.innerHTML = '✅ רחוב אומת ב' + city + outerTag + ' — נא להזין מספר בית';
+            return;
+          }
+          addrState[key].valid = true;
+          statusEl.className = 'addr-status show ok';
+          statusEl.innerHTML = '✅ כתובת אומתה: ' + exact + ' ' + num + ', ' + city + outerTag;
+          clearTimeout(nomTimers[key]);
+          nomTimers[key] = setTimeout(() => {
+            const q = encodeURIComponent(expandForNominatim(exact) + ' ' + num + ', ' + city + ', ישראל');
+            fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=he&q=' + q)
+              .then(r => r.json())
+              .then(arr => {
+                if (arr && arr.length > 0 && streetEl.value === exact && numEl.value.trim() === num) {
+                  addrState[key].mapVerified = true; addrState[key].lat = arr[0].lat; addrState[key].lon = arr[0].lon;
+                  let gpsOuter = outerFound;
+                  if (city === 'ירושלים' && !gpsOuter) {
+                    const g = detectOuterJlmGps(arr[0].lat, arr[0].lon);
+                    if (g) { gpsOuter = g; addrState[key].outerJlm = true; setJlmZone(key, 'outer', '📍 זוהתה אוטומטית על המפה שכונת קצה (<strong>' + g + '</strong>) — תוספת +15 ₪'); }
+                  }
+                  const tag2 = gpsOuter ? (' · קצה: ' + gpsOuter + ' (+15 ₪)') : ' (מוכן ל-Waze)';
+                  statusEl.className = 'addr-status show ok';
+                  statusEl.innerHTML = '✅ אומת על המפה: ' + exact + ' ' + num + ', ' + city + tag2;
+                }
+              }).catch(() => {});
+          }, 380);
+        } else {
+          streetEl.classList.remove('valid-addr');
+          addrState[key] = { valid: false, streetOk: false, mapVerified: false, lat: null, lon: null, outerJlm: false };
+          const suggs = findSuggestions(city, rawSt, 3);
+          statusEl.className = 'addr-status show err';
+          if (suggs.length) {
+            statusEl.innerHTML = '<span>⚠️ "' + rawSt + '" לא נמצא ב' + city + '. אולי התכוונת ל:</span>' + suggs.map(s => '<button type="button" class="sugg-chip">' + s + '</button>').join('');
+            statusEl.querySelectorAll('.sugg-chip').forEach(btn => btn.addEventListener('click', () => { streetEl.value = btn.textContent; validateNow(); if (!numEl.value.trim()) numEl.focus(); }));
+          } else statusEl.innerHTML = '⚠️ הרחוב "' + rawSt + '" לא נמצא ב' + city + '.';
+        }
+      }
+      verifiers[key] = validateNow;
+      streetEl.addEventListener('input', () => { renderAc(); validateNow(); });
+      streetEl.addEventListener('focus', renderAc);
+      streetEl.addEventListener('blur', () => setTimeout(() => acEl.classList.remove('open'), 160));
+      numEl.addEventListener('input', validateNow);
+      cityEl.addEventListener('change', () => { renderAc(); validateNow(); });
+    }
+
+    setupAddressVerifier('pickup', document.getElementById('pickupCity'), document.getElementById('pickupStreet'), document.getElementById('pickupNum'), document.getElementById('pickupAc'), document.getElementById('pickupStatus'));
+    setupAddressVerifier('drop', document.getElementById('dropCity'), document.getElementById('dropStreet'), document.getElementById('dropNum'), document.getElementById('dropAc'), document.getElementById('dropStatus'));
+
+    function getSelectedRoutes() {
+      const items = [];
+      document.querySelectorAll('#routeList .route-card[data-route]').forEach(card => {
+        const qty = Number(card.dataset.qty || 0);
+        if (qty > 0) {
+          const unitPrice = customerType === 'business' ? Number(card.dataset.biz) : Number(card.dataset.private);
+          items.push({ el: card, route: card.dataset.route, name: card.dataset.name, city: card.dataset.city, qty, unitPrice });
+        }
+      });
+      return items;
+    }
+
+    function rebuildSeparateDrops(totalQty, items, carrySingleFirst = false) {
+      const wrap = document.getElementById('separateDropsWrap');
+      const parcelCities = [];
+      items.forEach(it => { for (let i = 0; i < it.qty; i++) parcelCities.push(it.city); });
+      const prevVals = {};
+      wrap.querySelectorAll('.drop-subblock').forEach((blk, idx) => {
+        prevVals[idx] = {
+          name: blk.querySelector('.sd-name')?.value || '', phone: blk.querySelector('.sd-phone')?.value || '',
+          city: blk.querySelector('.sd-city')?.value || '', street: blk.querySelector('.sd-street')?.value || '',
+          num: blk.querySelector('.sd-num')?.value || '', ent: blk.querySelector('.sd-ent')?.value || '',
+          floor: blk.querySelector('.sd-floor')?.value || '', apt: blk.querySelector('.sd-apt')?.value || '',
+          ground: blk.querySelector('.sd-ground')?.checked || false, zone: sepZones['sep_' + idx] || 'core'
+        };
+      });
+      if (carrySingleFirst && !(prevVals[0] && (prevVals[0].name || prevVals[0].street))) {
+        prevVals[0] = {
+          name: document.getElementById('recvName').value || '', phone: document.getElementById('recvPhone').value || '',
+          city: document.getElementById('dropCity').value || parcelCities[0] || 'ירושלים',
+          street: document.getElementById('dropStreet').value || '', num: document.getElementById('dropNum').value || '',
+          ent: document.getElementById('dropEnt').value || '', floor: document.getElementById('dropFloor').value || '',
+          apt: document.getElementById('dropApt').value || '', ground: document.getElementById('dropGround').checked || false,
+          zone: jlmZone.drop || 'core'
+        };
+      }
+      wrap.innerHTML = '';
+      for (let i = 0; i < totalQty; i++) {
+        const key = 'sep_' + i, prev = prevVals[i] || {}, defCity = prev.city || parcelCities[i] || 'ירושלים';
+        sepZones[key] = prev.zone || 'core';
+        const isJlm = defCity === 'ירושלים';
+        const blk = document.createElement('div');
+        blk.className = 'drop-subblock'; blk.dataset.sepkey = key;
+        blk.innerHTML = `
+          <h4>📦 מסירה #${i + 1}</h4>
+          <div class="form-grid">
+            <div class="field"><label>שם המקבל <span class="req">*</span></label><input class="sd-name" type="text" value="${prev.name || ''}" placeholder="שם מלא / עסק" /></div>
+            <div class="field"><label>טלפון המקבל <span class="req">*</span></label><input class="sd-phone" type="tel" dir="ltr" value="${prev.phone || ''}" placeholder="05X-XXXXXXX" /><span class="field-err sd-phone-err">טלפון לא תקין</span></div>
+            <div class="field full"><label>עיר מסירה <span class="req">*</span></label>
+              <select class="sd-city">
+                <option value="ירושלים" ${defCity==='ירושלים'?'selected':''}>ירושלים</option>
+                <option value="בית שמש" ${defCity==='בית שמש'?'selected':''}>בית שמש</option>
+                <option value="ביתר עילית" ${defCity==='ביתר עילית'?'selected':''}>ביתר עילית</option>
+              </select>
+            </div>
+            <div class="full street-row">
+              <div class="field"><label>רחוב <span class="req">*</span></label><input class="sd-street" type="text" autocomplete="off" value="${prev.street || ''}" placeholder="שם רחוב..." /><div class="ac-list sd-ac"></div></div>
+              <div class="field"><label>מס' בית <span class="req">*</span></label><input class="sd-num" type="text" value="${prev.num || ''}" placeholder="10" /></div>
+            </div>
+            <div class="full"><div class="addr-status sd-status"></div></div>
+            <div class="full jlm-zone-box sd-jlm-box ${isJlm ? '' : 'hidden'} ${sepZones[key]==='outer'?'outer-active':''}">
+              <div class="sd-jlm-lbl"><strong>אזור בירושלים:</strong> ${sepZones[key]==='outer' ? 'שכונת קצה (+15 ₪)' : 'מרכז ושכונות (קצוות +15 ₪ אוטומטי)'}</div>
+              <div class="jlm-pills">
+                <button type="button" class="jlm-pill-btn sd-jlm-btn ${sepZones[key]==='core'?'active':''}" data-zone="core">מרכז (כלול)</button>
+                <button type="button" class="jlm-pill-btn sd-jlm-btn outer ${sepZones[key]==='outer'?'active':''}" data-zone="outer">קצוות (+15 ₪)</button>
+              </div>
+            </div>
+            <div class="full">
+              <label class="check-row" style="margin-top:0; padding:5px 8px; font-size:12px;">
+                <input type="checkbox" class="sd-ground" ${prev.ground ? 'checked' : ''} />
+                <span>בית פרטי / כניסה מהרחוב (ללא קומה ודירה)</span>
+              </label>
+            </div>
+            <div class="full apt-row sd-apt-row ${prev.ground ? 'hidden' : ''}">
+              <div class="field"><label>כניסה</label><input class="sd-ent" type="text" value="${prev.ent || ''}" placeholder="א'" /></div>
+              <div class="field"><label>קומה <span class="req">*</span></label><input class="sd-floor" type="text" value="${prev.floor || ''}" placeholder="1" /></div>
+              <div class="field"><label>דירה / חנות <span class="req">*</span></label><input class="sd-apt" type="text" value="${prev.apt || ''}" placeholder="3" /></div>
+            </div>
+          </div>
+        `;
+        wrap.appendChild(blk);
+        bindPhoneCheck(blk.querySelector('.sd-phone'), blk.querySelector('.sd-phone-err'));
+        const gChk = blk.querySelector('.sd-ground'), aRow = blk.querySelector('.sd-apt-row');
+        gChk.addEventListener('change', () => aRow.classList.toggle('hidden', gChk.checked));
+        blk.querySelectorAll('.sd-jlm-btn').forEach(b => b.addEventListener('click', () => {
+          if (b.dataset.zone === 'core' && addrState[key] && addrState[key].outerJlm) {
+            setJlmZone(key, 'outer', '📍 הכתובת זוהתה בשכונת קצה — תוספת +15 ₪ קבועה לאזור זה');
+            return;
+          }
+          setJlmZone(key, b.dataset.zone, b.dataset.zone === 'outer' ? '<strong>אזור בירושלים:</strong> שכונת קצה (+15 ₪)' : '<strong>אזור בירושלים:</strong> מרכז ושכונות (כלול)');
+        }));
+        const citySel = blk.querySelector('.sd-city');
+        citySel.addEventListener('change', () => { blk.querySelector('.sd-jlm-box').classList.toggle('hidden', citySel.value !== 'ירושלים'); if (citySel.value !== 'ירושלים') sepZones[key] = 'core'; updatePrices(); });
+        setupAddressVerifier(key, citySel, blk.querySelector('.sd-street'), blk.querySelector('.sd-num'), blk.querySelector('.sd-ac'), blk.querySelector('.sd-status'));
+        if (prev.street) verifiers[key]();
+      }
+    }
+
+    function updatePrices() {
+      document.querySelectorAll('#routeList .route-card[data-route]').forEach(card => {
+        const p = customerType === 'business' ? Number(card.dataset.biz) : Number(card.dataset.private);
+        card.querySelector('.opt-price').textContent = p + ' ₪';
+        const q = Number(card.dataset.qty || 0);
+        card.querySelector('.qty-val').textContent = q;
+        card.classList.toggle('active', q > 0);
+      });
+
+      const items = getSelectedRoutes();
+      const totalQty = items.reduce((s, x) => s + x.qty, 0);
+      const sizeExtra = Number(selectedSizeEl.dataset.extra);
+      const sameAddrAdd = Number(selectedSizeEl.dataset.sameadd);
+      const payFee = (totalQty > 0 && customerType === 'private') ? Number(selectedPayPrivateEl.dataset.fee) : 0;
+
+      const distinctRoutes = items.length;
+      if (distinctRoutes > 1 && dropMode === 'same') {
+        dropMode = 'separate';
+        document.querySelectorAll('[data-dropmode]').forEach(b => b.classList.toggle('active', b.dataset.dropmode === 'separate'));
+      }
+
+      const bar = document.getElementById('multiDropBar'), sameBtn = document.querySelector('[data-dropmode="same"]');
+      if (totalQty > 1) {
+        bar.classList.remove('hidden');
+        document.getElementById('multiCountLabel').textContent = totalQty;
+        sameBtn.disabled = distinctRoutes > 1; sameBtn.style.opacity = distinctRoutes > 1 ? '0.45' : '1';
+        document.getElementById('multiSameHint').style.display = dropMode === 'same' ? 'block' : 'none';
+        if (dropMode === 'separate') {
+          document.getElementById('singleDropWrap').classList.add('hidden');
+          document.getElementById('separateDropsWrap').classList.remove('hidden');
+          if (document.querySelectorAll('#separateDropsWrap .drop-subblock').length !== totalQty || prevDropMode !== 'separate') {
+            rebuildSeparateDrops(totalQty, items, prevDropMode !== 'separate');
+          }
+        } else {
+          document.getElementById('singleDropWrap').classList.remove('hidden');
+          document.getElementById('separateDropsWrap').classList.add('hidden');
+        }
+      } else {
+        bar.classList.add('hidden'); dropMode = 'same';
+        document.querySelectorAll('[data-dropmode]').forEach(b => b.classList.toggle('active', b.dataset.dropmode === 'same'));
+        document.getElementById('singleDropWrap').classList.remove('hidden');
+        document.getElementById('separateDropsWrap').classList.add('hidden');
+      }
+      prevDropMode = dropMode;
+
+      let deliverySum = 0, recHtml = '', outerCount = 0;
+      if (totalQty === 0) {
+        recHtml = '<div class="receipt-line" style="color:#dc2626;"><span>לא נבחרו חבילות — לחץ על + ליד היעד</span><strong>0 ₪</strong></div>';
+      } else if (totalQty > 1 && dropMode === 'same' && distinctRoutes === 1) {
+        const it = items[0], firstPrice = it.unitPrice + sizeExtra, extraCount = totalQty - 1, extraSum = extraCount * sameAddrAdd;
+        deliverySum = firstPrice + extraSum;
+        recHtml += '<div class="receipt-line"><span>חבילה ראשונה (' + it.name + ')</span><strong>' + firstPrice + ' ₪</strong></div>';
+        recHtml += '<div class="receipt-line discount"><span>+' + extraCount + ' נוספות לאותה כתובת (' + sameAddrAdd + ' ₪ ליח\')</span><strong>+' + extraSum + ' ₪</strong></div>';
+        recHtml += '<div class="receipt-line"><span>גודל: ' + selectedSizeEl.dataset.size + '</span><strong>' + (sizeExtra > 0 ? 'כלול בראשונה' : 'כלול') + '</strong></div>';
+      } else if (dropMode === 'separate' && totalQty > 1) {
+        const pCity = document.getElementById('pickupCity').value;
+        document.querySelectorAll('#separateDropsWrap .drop-subblock').forEach((blk, idx) => {
+          const dCity = blk.querySelector('.sd-city')?.value || 'ירושלים';
+          const other = pCity === 'ביתר עילית' ? dCity : pCity;
+          const pr = CITY_PRICES[other] || { priv: 39, biz: 32 };
+          const unit = (customerType === 'business' ? pr.biz : pr.priv) + sizeExtra;
+          deliverySum += unit;
+          recHtml += '<div class="receipt-line"><span>מסירה #' + (idx + 1) + ' (' + dCity + ')</span><strong>' + unit + ' ₪</strong></div>';
+          if (dCity === 'ירושלים' && sepZones['sep_' + idx] === 'outer') outerCount++;
+        });
+      } else {
+        items.forEach(it => {
+          const linePrice = it.qty * (it.unitPrice + sizeExtra);
+          deliverySum += linePrice;
+          recHtml += '<div class="receipt-line"><span>' + it.qty + ' × ' + it.name + '</span><strong>' + linePrice + ' ₪</strong></div>';
+        });
+        recHtml += '<div class="receipt-line"><span>גודל: ' + selectedSizeEl.dataset.size + '</span><strong>' + (sizeExtra > 0 ? ('+' + sizeExtra + ' ₪ ליח\'') : 'כלול') + '</strong></div>';
+      }
+
+      if (totalQty > 0) {
+        if (document.getElementById('pickupCity').value === 'ירושלים' && jlmZone.pickup === 'outer') outerCount++;
+        if ((dropMode === 'same' || totalQty === 1) && document.getElementById('dropCity').value === 'ירושלים' && jlmZone.drop === 'outer') outerCount++;
+      }
+      const outerFee = outerCount * OUTER_JLM_FEE;
+      const total = totalQty === 0 ? 0 : (deliverySum + outerFee + payFee);
+
+      document.getElementById('recItems').innerHTML = recHtml;
+      document.getElementById('recOuterRow').style.display = outerFee > 0 ? 'flex' : 'none';
+      document.getElementById('recOuterLabel').textContent = outerCount > 1 ? ('תוספת קצוות ירושלים (×' + outerCount + ')') : 'תוספת שכונת קצה בירושלים';
+      document.getElementById('recOuterVal').textContent = '+' + outerFee + ' ₪';
+      document.getElementById('recFeeRow').style.display = payFee > 0 ? 'flex' : 'none';
+      document.getElementById('totalParcelsBadge').textContent = totalQty === 1 ? '1 חבילה' : (totalQty + ' חבילות');
+      document.getElementById('mobParcels').textContent = totalQty;
+      document.getElementById('totalDisplay').textContent = total + ' ₪';
+      document.getElementById('desktopTotal').textContent = total + ' ₪';
+
+      const pCity = document.getElementById('pickupCity').value, dCity = document.getElementById('dropCity').value;
+      const pairErr = (dropMode === 'same' || totalQty <= 1) ? checkCityPairValid(pCity, dCity) : null;
+      const dis = totalQty === 0 || !!pairErr;
+      ['submitBtn', 'desktopSubmitBtn'].forEach(id => {
+        const b = document.getElementById(id);
+        b.disabled = dis;
+        b.textContent = totalQty === 0 ? 'בחר לפחות חבילה אחת' : (pairErr ? 'תקן ערי מסלול (חייב לכלול ביתר)' : 'שליחת הזמנה ←');
+      });
+      return { total, totalQty, items, outerFee };
+    }
+
+    function setCustomerType(t) {
+      customerType = t;
+      document.querySelectorAll('[data-type]').forEach(b => b.classList.toggle('active', b.dataset.type === t));
+      document.getElementById('businessAuthWrap').classList.toggle('hidden', t !== 'business');
+      document.getElementById('payPrivate').classList.toggle('hidden', t !== 'private');
+      document.getElementById('payBiz').classList.toggle('hidden', t !== 'business');
+      updatePrices();
+    }
+    document.querySelectorAll('[data-type]').forEach(btn => btn.addEventListener('click', () => setCustomerType(btn.dataset.type)));
+
+    document.querySelectorAll('[data-dropmode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.disabled) return;
+        document.querySelectorAll('[data-dropmode]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active'); dropMode = btn.dataset.dropmode; syncRouteFromCities(); updatePrices();
+      });
+    });
+
+    document.querySelectorAll('#routeList .route-card[data-route]').forEach(card => {
+      const syncCitiesForCard = () => {
+        const pEl = document.getElementById('pickupCity'), dEl = document.getElementById('dropCity');
+        if (pEl.value === 'ביתר עילית') dEl.value = card.dataset.city;
+        else if (dEl.value === 'ביתר עילית') pEl.value = card.dataset.city;
+        else { pEl.value = 'ביתר עילית'; dEl.value = card.dataset.city; }
+        updateDirectionLabel();
+      };
+      card.addEventListener('click', () => { if (Number(card.dataset.qty || 0) === 0) { card.dataset.qty = 1; syncCitiesForCard(); } });
+      card.querySelectorAll('.qty-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          let q = Number(card.dataset.qty || 0) + Number(btn.dataset.delta);
+          if (q < 0) q = 0; if (q > 50) q = 50;
+          card.dataset.qty = q;
+          if (q > 0 && Number(btn.dataset.delta) > 0) syncCitiesForCard(); else updatePrices();
+        });
+      });
+    });
+
+    function bindGroup(selector, setter) {
+      document.querySelectorAll(selector + ' .option-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll(selector + ' .option-card').forEach(c => c.classList.remove('selected'));
+          card.classList.add('selected'); setter(card); updatePrices();
+        });
+      });
+    }
+    bindGroup('#sizeList', el => { selectedSizeEl = el; });
+    bindGroup('#payPrivate', el => { selectedPayPrivateEl = el; });
+    bindGroup('#payBiz', el => { selectedPayBizEl = el; });
+
+    function fmtApt(ent, floor, apt, isGround) {
+      if (isGround) return 'בית פרטי / קומת קרקע';
+      const p = []; if (ent) p.push('כניסה ' + ent); if (floor) p.push('קומה ' + floor); if (apt) p.push('דירה/חנות ' + apt);
+      return p.join(', ');
+    }
+    function wazeLink(city, street, num, stObj) {
+      if (stObj && stObj.lat && stObj.lon) return 'https://waze.com/ul?ll=' + stObj.lat + ',' + stObj.lon + '&navigate=yes';
+      return 'https://waze.com/ul?q=' + encodeURIComponent(expandForNominatim(street) + ' ' + num + ', ' + city) + '&navigate=yes';
+    }
+
+    function handleSubmit() {
+      const { total, totalQty, items, outerFee } = updatePrices();
+      let ok = true; const errBanner = document.getElementById('errorBanner');
+      if (totalQty === 0) return;
+      if (!validateDateInput()) ok = false;
+      if (customerType === 'business') {
+        const bName = document.getElementById('bizName'), bCode = document.getElementById('bizCode').value.trim(), bNew = document.getElementById('bizNewCheck').checked;
+        if (!bName.value.trim()) { bName.classList.add('invalid'); ok = false; } else bName.classList.remove('invalid');
+        if (!bCode && !bNew) { document.getElementById('bizAuthErr').classList.add('show'); document.getElementById('bizNewRow').classList.add('terms-invalid'); ok = false; }
+        else { document.getElementById('bizAuthErr').classList.remove('show'); document.getElementById('bizNewRow').classList.remove('terms-invalid'); }
+      }
+      const pCity = document.getElementById('pickupCity').value, dCity = document.getElementById('dropCity').value;
+      if ((dropMode === 'same' || totalQty === 1) && checkCityPairValid(pCity, dCity)) ok = false;
+
+      const reqIds = ['senderName','senderPhone','pickupCity','pickupStreet','pickupNum'];
+      if (!document.getElementById('pickupGround').checked) reqIds.push('pickupFloor','pickupApt');
+      if (dropMode === 'same' || totalQty === 1) {
+        reqIds.push('recvName','recvPhone','dropCity','dropStreet','dropNum');
+        if (!document.getElementById('dropGround').checked) reqIds.push('dropFloor','dropApt');
+      }
+      reqIds.forEach(id => { const el = document.getElementById(id); if (!(el.value || '').trim()) { el.classList.add('invalid'); ok = false; } else el.classList.remove('invalid'); });
+      if (!isValidIsraeliPhone(document.getElementById('senderPhone').value)) { document.getElementById('senderPhone').classList.add('invalid'); document.getElementById('senderPhoneErr').classList.add('show'); ok = false; }
+      if ((dropMode === 'same' || totalQty === 1) && !isValidIsraeliPhone(document.getElementById('recvPhone').value)) { document.getElementById('recvPhone').classList.add('invalid'); document.getElementById('recvPhoneErr').classList.add('show'); ok = false; }
+      if (!addrState.pickup.streetOk) { document.getElementById('pickupStreet').classList.add('invalid'); ok = false; }
+      if ((dropMode === 'same' || totalQty === 1) && !addrState.drop.streetOk) { document.getElementById('dropStreet').classList.add('invalid'); ok = false; }
+
+      let sepBlocks = [];
+      if (dropMode === 'separate' && totalQty > 1) {
+        document.querySelectorAll('#separateDropsWrap .drop-subblock').forEach((blk, idx) => {
+          const isGr = blk.querySelector('.sd-ground').checked;
+          ['.sd-name', '.sd-phone', '.sd-street', '.sd-num'].concat(isGr ? [] : ['.sd-floor', '.sd-apt']).forEach(sel => {
+            const el = blk.querySelector(sel); if (!(el.value || '').trim()) { el.classList.add('invalid'); ok = false; } else el.classList.remove('invalid');
+          });
+          if (!isValidIsraeliPhone(blk.querySelector('.sd-phone').value)) { blk.querySelector('.sd-phone').classList.add('invalid'); blk.querySelector('.sd-phone-err').classList.add('show'); ok = false; }
+          if (!addrState['sep_' + idx]?.streetOk) { blk.querySelector('.sd-street').classList.add('invalid'); ok = false; }
+          if (checkCityPairValid(pCity, blk.querySelector('.sd-city').value)) ok = false;
+          sepBlocks.push({
+            idx: idx + 1, name: blk.querySelector('.sd-name').value.trim(), phone: blk.querySelector('.sd-phone').value.trim(),
+            city: blk.querySelector('.sd-city').value, street: blk.querySelector('.sd-street').value.trim(),
+            num: blk.querySelector('.sd-num').value.trim(), ent: blk.querySelector('.sd-ent').value.trim(),
+            floor: blk.querySelector('.sd-floor').value.trim(), apt: blk.querySelector('.sd-apt').value.trim(),
+            ground: isGr, stObj: addrState['sep_' + idx]
+          });
+        });
+      }
+      if (!document.getElementById('termsCheck').checked) { document.getElementById('termsRow').classList.add('terms-invalid'); ok = false; }
+      if (!ok) { errBanner.textContent = 'נא לתקן את השדות שסומנו באדום (תאריך, מסלול, טלפון, רחוב מאומת ותקנון).'; errBanner.style.display = 'block'; window.scrollTo({ top: 90, behavior: 'smooth' }); return; }
+      errBanner.style.display = 'none';
+
+      const dateVal = document.getElementById('pickupDate').value, orderId = 'LP-' + Math.floor(1000 + Math.random() * 9000);
+      const payLabel = customerType === 'private' ? selectedPayPrivateEl.dataset.pay : selectedPayBizEl.dataset.pay;
+      const routesTxt = items.map(it => it.qty + ' × ' + it.name).join(' | '), fragile = document.getElementById('fragile').checked ? 'כן ⚠️' : 'לא';
+      const bizLine = customerType === 'business' ? ('עסק: ' + document.getElementById('bizName').value.trim() + (document.getElementById('bizCode').value.trim() ? (' (קוד ' + document.getElementById('bizCode').value.trim() + ')') : ' (עסק חדש — לאישור)') + '\n') : '';
+      const pSt = document.getElementById('pickupStreet').value.trim(), pNum = document.getElementById('pickupNum').value.trim();
+      const pSub = fmtApt(document.getElementById('pickupEnt').value.trim(), document.getElementById('pickupFloor').value.trim(), document.getElementById('pickupApt').value.trim(), document.getElementById('pickupGround').checked);
+
+      let dropTxt = '';
+      if (dropMode === 'separate' && sepBlocks.length > 0) {
+        dropTxt = sepBlocks.map(b => '🔵 מסירה #' + b.idx + ':\n' + b.name + ' (' + b.phone + ')\n' + b.city + ', ' + b.street + ' ' + b.num + ' — ' + fmtApt(b.ent, b.floor, b.apt, b.ground) + '\n📍 Waze: ' + wazeLink(b.city, b.street, b.num, b.stObj)).join('\n\n');
+      } else {
+        const dSt = document.getElementById('dropStreet').value.trim(), dNum = document.getElementById('dropNum').value.trim();
+        const dSub = fmtApt(document.getElementById('dropEnt').value.trim(), document.getElementById('dropFloor').value.trim(), document.getElementById('dropApt').value.trim(), document.getElementById('dropGround').checked);
+        const notes = document.getElementById('notes').value.trim();
+        dropTxt = '🔵 מסירה' + (totalQty > 1 ? ' (' + totalQty + ' חבילות לאותה כתובת)' : '') + ':\n' + document.getElementById('recvName').value.trim() + ' (' + document.getElementById('recvPhone').value.trim() + ')\n' + dCity + ', ' + dSt + ' ' + dNum + ' — ' + dSub + '\n' + (notes ? 'הערה לנהג: ' + notes + '\n' : '') + '📍 Waze: ' + wazeLink(dCity, dSt, dNum, addrState.drop);
+      }
+
+      const summary =
+        '📦 הזמנה חדשה — Loop · לופ #' + orderId + ' (' + totalQty + ' חבילות)\n' +
+        '📅 קו צהריים: ' + dateVal + ' (איסוף 14:00–15:30)\n' +
+        'סוג לקוח: ' + (customerType === 'business' ? 'עסק קבוע' : 'פרטי') + '\n' + bizLine +
+        'מסלולים: ' + routesTxt + (outerFee > 0 ? (' + קצוות ירושלים (' + outerFee + ' ₪)') : '') + '\n' +
+        'גודל: ' + selectedSizeEl.dataset.size + ' | שביר: ' + fragile + '\n\n' +
+        '🟢 איסוף:\n' + document.getElementById('senderName').value.trim() + ' (' + document.getElementById('senderPhone').value.trim() + ')\n' +
+        pCity + ', ' + pSt + ' ' + pNum + ' — ' + pSub + '\n📍 Waze: ' + wazeLink(pCity, pSt, pNum, addrState.pickup) + '\n\n' +
+        dropTxt + '\n\n' +
+        '💳 תשלום: ' + payLabel + ' | סה\"כ: ' + total + ' ₪\n✅ אושר תקנון אחריות (עד 300 ₪)';
+
+      document.getElementById('summaryText').textContent = summary;
+      document.getElementById('sendWaBtn').href = 'https://wa.me/972556722329?text=' + encodeURIComponent(summary);
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    document.getElementById('submitBtn').addEventListener('click', handleSubmit);
+    document.getElementById('desktopSubmitBtn').addEventListener('click', handleSubmit);
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText(document.getElementById('summaryText').textContent).then(() => {
+        const b = document.getElementById('copyBtn'); b.textContent = '✅ הועתק!'; setTimeout(() => { b.textContent = 'העתק סיכום'; }, 1800);
+      });
+    });
+    document.getElementById('closeModalBtn').addEventListener('click', () => document.getElementById('modalBackdrop').classList.remove('open'));
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('type') === 'business') setCustomerType('business');
+    updateDirectionLabel();
+  </script>
+</body>
+</html>
