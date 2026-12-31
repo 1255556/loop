@@ -595,7 +595,7 @@
         const side = btn.dataset.jlm, z = btn.dataset.zone;
         if (!side) return;
         if (z === 'core' && addrState[side] && addrState[side].outerJlm) {
-          setJlmZone(side, 'outer', '📍 הכתובת זוהתה בשכונת קצה — תוספת +15 ₪ קבועה לאזור זה');
+          setJlmZone(side, 'outer', 'הכתובת זוהתה בשכונת קצה — תוספת +15 ₪ קבועה לאזור זה');
           return;
         }
         setJlmZone(side, z, z === 'outer' ? '<strong>אזור בירושלים:</strong> שכונת קצה (+15 ₪)' : '<strong>אזור בירושלים:</strong> מרכז ושכונות הקו (כלול)');
@@ -662,7 +662,7 @@
         document.getElementById('scheduleMsg').textContent = '⏰ אחרי 13:30 — שובץ ליום ' + dayName + ' (' + dStr + ')';
       } else {
         document.getElementById('cutoffHeaderTxt').textContent = 'פתוח לקו היום! הזמנה עד 13:30 · מסירה עד 19:00';
-        document.getElementById('scheduleMsg').textContent = '✅ קו היום פתוח (יום ' + dayName + ' ' + dStr + ')';
+        document.getElementById('scheduleMsg').textContent = 'קו היום פתוח (יום ' + dayName + ' ' + dStr + ')';
       }
       dateInput.addEventListener('change', validateDateInput);
       dateInput.addEventListener('input', validateDateInput);
@@ -693,7 +693,7 @@
     function checkCityPairValid(pCity, dCity) {
       if (pCity === dCity) return 'עיר האיסוף ועיר המסירה זהות (' + pCity + ') — הקו פועל בין ביתר עילית לירושלים ובית שמש.';
       if (pCity !== 'ביתר עילית' && dCity !== 'ביתר עילית') {
-        return '⚠️ הקו שלנו מחבר את ביתר עילית לירושלים ובית שמש — לפחות כתובת אחת חייבת להיות בביתר עילית (לא ' + pCity + ' ↔ ' + dCity + ').';
+        return 'הקו שלנו מחבר את ביתר עילית לירושלים ובית שמש — לפחות כתובת אחת חייבת להיות בביתר עילית (לא ' + pCity + ' ↔ ' + dCity + ').';
       }
       return null;
     }
@@ -787,11 +787,11 @@
         const localOuter = lookupOuterJlmStreet(stName);
         if (localOuter) {
           addrState[key].outerJlm = true;
-          setJlmZone(key, 'outer', '📍 זוהתה אוטומטית שכונת קצה (<strong>' + localOuter + '</strong>) — תוספת +15 ₪');
+          setJlmZone(key, 'outer', 'זוהתה אוטומטית שכונת קצה (<strong>' + localOuter + '</strong>) — תוספת +15 ₪');
           return localOuter;
         } else {
           addrState[key].outerJlm = false;
-          setJlmZone(key, 'core', '✅ זוהה אוטומטית: <strong>ירושלים מרכז ושכונות הקו</strong> (ללא תוספת)');
+          setJlmZone(key, 'core', 'זוהה אוטומטית: <strong>ירושלים מרכז ושכונות הקו</strong> (ללא תוספת)');
           return null;
         }
       }
@@ -824,12 +824,12 @@
           if (!num) {
             addrState[key].valid = false;
             statusEl.className = 'addr-status show warn';
-            statusEl.innerHTML = '✅ רחוב אומת ב' + city + outerTag + ' — נא להזין מספר בית';
+            statusEl.innerHTML = 'רחוב אומת ב' + city + outerTag + ' — נא להזין מספר בית';
             return;
           }
           addrState[key].valid = true;
           statusEl.className = 'addr-status show ok';
-          statusEl.innerHTML = '✅ כתובת אומתה: ' + exact + ' ' + num + ', ' + city + outerTag;
+          statusEl.innerHTML = 'כתובת אומתה: ' + exact + ' ' + num + ', ' + city + outerTag;
           clearTimeout(nomTimers[key]);
           nomTimers[key] = setTimeout(() => {
             const q = encodeURIComponent(expandForNominatim(exact) + ' ' + num + ', ' + city + ', ישראל');
@@ -841,11 +841,11 @@
                   let gpsOuter = outerFound;
                   if (city === 'ירושלים' && !gpsOuter) {
                     const g = detectOuterJlmGps(arr[0].lat, arr[0].lon);
-                    if (g) { gpsOuter = g; addrState[key].outerJlm = true; setJlmZone(key, 'outer', '📍 זוהתה אוטומטית על המפה שכונת קצה (<strong>' + g + '</strong>) — תוספת +15 ₪'); }
+                    if (g) { gpsOuter = g; addrState[key].outerJlm = true; setJlmZone(key, 'outer', 'זוהתה אוטומטית על המפה שכונת קצה (<strong>' + g + '</strong>) — תוספת +15 ₪'); }
                   }
                   const tag2 = gpsOuter ? (' · קצה: ' + gpsOuter + ' (+15 ₪)') : '';
                   statusEl.className = 'addr-status show ok';
-                  statusEl.innerHTML = '✅ הכתובת אומתה: ' + exact + ' ' + num + ', ' + city + tag2;
+                  statusEl.innerHTML = 'הכתובת אומתה: ' + exact + ' ' + num + ', ' + city + tag2;
                 }
               }).catch(() => {});
           }, 380);
@@ -855,9 +855,9 @@
           const suggs = findSuggestions(city, rawSt, 3);
           statusEl.className = 'addr-status show err';
           if (suggs.length) {
-            statusEl.innerHTML = '<span>⚠️ "' + rawSt + '" לא נמצא ב' + city + '. אולי התכוונת ל:</span>' + suggs.map(s => '<button type="button" class="sugg-chip">' + s + '</button>').join('');
+            statusEl.innerHTML = '<span>"' + rawSt + '" לא נמצא ב' + city + '. אולי התכוונת ל:</span>' + suggs.map(s => '<button type="button" class="sugg-chip">' + s + '</button>').join('');
             statusEl.querySelectorAll('.sugg-chip').forEach(btn => btn.addEventListener('click', () => { streetEl.value = btn.textContent; validateNow(); if (!numEl.value.trim()) numEl.focus(); }));
-          } else statusEl.innerHTML = '⚠️ הרחוב "' + rawSt + '" לא נמצא ב' + city + '.';
+          } else statusEl.innerHTML = 'הרחוב "' + rawSt + '" לא נמצא ב' + city + '.';
         }
       }
       verifiers[key] = validateNow;
@@ -957,7 +957,7 @@
         gChk.addEventListener('change', () => aRow.classList.toggle('hidden', gChk.checked));
         blk.querySelectorAll('.sd-jlm-btn').forEach(b => b.addEventListener('click', () => {
           if (b.dataset.zone === 'core' && addrState[key] && addrState[key].outerJlm) {
-            setJlmZone(key, 'outer', '📍 הכתובת זוהתה בשכונת קצה — תוספת +15 ₪ קבועה לאזור זה');
+            setJlmZone(key, 'outer', 'הכתובת זוהתה בשכונת קצה — תוספת +15 ₪ קבועה לאזור זה');
             return;
           }
           setJlmZone(key, b.dataset.zone, b.dataset.zone === 'outer' ? '<strong>אזור בירושלים:</strong> שכונת קצה (+15 ₪)' : '<strong>אזור בירושלים:</strong> מרכז ושכונות (כלול)');
@@ -1216,7 +1216,7 @@
     document.getElementById('desktopSubmitBtn').addEventListener('click', handleSubmit);
     document.getElementById('copyBtn').addEventListener('click', () => {
       navigator.clipboard.writeText(document.getElementById('summaryText').textContent).then(() => {
-        const b = document.getElementById('copyBtn'); b.textContent = '✅ הועתק!'; setTimeout(() => { b.textContent = 'העתק סיכום'; }, 1800);
+        const b = document.getElementById('copyBtn'); b.textContent = 'הועתק'; setTimeout(() => { b.textContent = 'העתק סיכום'; }, 1800);
       });
     });
     document.getElementById('closeModalBtn').addEventListener('click', () => document.getElementById('modalBackdrop').classList.remove('open'));
