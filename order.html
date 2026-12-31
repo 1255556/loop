@@ -194,7 +194,7 @@
     <div class="header-inner">
       <div>
         <h1>הזמנת משלוח · Loop · לופ</h1>
-        <p>קו יומי א'–ה': ביתר עילית ↔ ירושלים · בית שמש · הזמנה עד 13:30 · איסוף 14:00–15:30 · מסירה עד 19:00</p>
+        <p>קו יומי א'–ה': ביתר עילית ↔ ירושלים · בית שמש · הזמנה עד 13:30 · איסוף: ביתר 14:00–15:00 · ירושלים 15:30–17:00 · בית שמש 18:00–19:00 · מסירה באותו ערב</p>
       </div>
       <div class="cutoff-pill" id="cutoffPill"><span id="cutoffHeaderTxt">הזמנות עד 13:30 יוצאות היום</span></div>
     </div>
@@ -212,7 +212,7 @@
 
             <div class="top-controls-row">
               <div class="schedule-strip">
-                <div class="schedule-msg" id="scheduleMsg">קו פתוח לאיסוף היום (14:00–15:30)</div>
+                <div class="schedule-msg" id="scheduleMsg">קו פתוח לאיסוף היום</div>
                 <div class="date-picker-wrap">
                   <label for="pickupDate">תאריך:</label>
                   <input id="pickupDate" type="date" />
@@ -471,7 +471,7 @@
               <strong>תקנון קצר · Loop · לופ:</strong><br/>
               • אחריות על אובדן/נזק מוגבלת עד <strong>300 ₪</strong> למשלוח רגיל.<br/>
               • אין לשלוח מזומן, תכשיטים או חפצים יקרי ערך ללא תיאום מראש.<br/>
-              • הקו פועל א'–ה' (הזמנות עד 13:30 · איסוף 14:00–15:30 · מסירה עד 19:00 · שומר שבת).
+              • הקו פועל א'–ה' (הזמנות עד 13:30 · איסוף: ביתר 14:00–15:00 · ירושלים 15:30–17:00 · בית שמש 18:00–19:00 · מסירה באותו ערב · שומר שבת).
             </div>
 
             <button type="button" class="desktop-submit" id="desktopSubmitBtn">שליחת הזמנה ←</button>
@@ -630,7 +630,7 @@
       if (cdow === 5 || cdow === 6) { err.textContent = 'אין קו משלוחים בשישי/שבת — נא לבחור א\'–ה\'.'; err.classList.add('show'); dateInput.classList.add('invalid'); return false; }
       err.classList.remove('show'); dateInput.classList.remove('invalid');
       msg.classList.remove('warn');
-      msg.textContent = '📅 איסוף: יום ' + HE_DAYS[cdow] + ' (' + chosen.getDate() + '.' + (chosen.getMonth() + 1) + ') · 14:00–15:30';
+      msg.textContent = '📅 איסוף: יום ' + HE_DAYS[cdow] + ' (' + chosen.getDate() + '.' + (chosen.getMonth() + 1) + ') ';
       return true;
     }
     function initScheduleClock() {
@@ -655,7 +655,7 @@
         document.getElementById('scheduleMsg').classList.add('warn');
         document.getElementById('scheduleMsg').textContent = '⏰ אחרי 13:30 — שובץ ליום ' + dayName + ' (' + dStr + ')';
       } else {
-        document.getElementById('cutoffHeaderTxt').textContent = 'פתוח לקו היום! הזמנה עד 13:30 · מסירה עד 19:00';
+        document.getElementById('cutoffHeaderTxt').textContent = 'פתוח לקו היום! הזמנה עד 13:30 · מסירה באותו ערב';
         document.getElementById('scheduleMsg').textContent = 'קו היום פתוח (יום ' + dayName + ' ' + dStr + ')';
       }
       dateInput.addEventListener('change', validateDateInput);
@@ -1192,7 +1192,7 @@
 
       const summary =
         '📦 הזמנה חדשה — Loop · לופ #' + orderId + ' (' + totalQty + ' חבילות)\n' +
-        '📅 קו צהריים: ' + dateVal + ' (איסוף 14:00–15:30)\n' +
+        '📅 קו צהריים: ' + dateVal + ' \n' +
         'סוג לקוח: ' + (customerType === 'business' ? 'עסק קבוע' : 'פרטי') + '\n' + bizLine +
         'מסלולים: ' + routesTxt + (outerFee > 0 ? (' + קצוות ירושלים (' + outerFee + ' ₪)') : '') + '\n' +
         'גודל: ' + selectedSizeEl.dataset.size + ' | שביר: ' + fragile + '\n\n' +
