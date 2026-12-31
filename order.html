@@ -843,9 +843,9 @@
                     const g = detectOuterJlmGps(arr[0].lat, arr[0].lon);
                     if (g) { gpsOuter = g; addrState[key].outerJlm = true; setJlmZone(key, 'outer', '📍 זוהתה אוטומטית על המפה שכונת קצה (<strong>' + g + '</strong>) — תוספת +15 ₪'); }
                   }
-                  const tag2 = gpsOuter ? (' · קצה: ' + gpsOuter + ' (+15 ₪)') : ' (מוכן ל-Waze)';
+                  const tag2 = gpsOuter ? (' · קצה: ' + gpsOuter + ' (+15 ₪)') : '';
                   statusEl.className = 'addr-status show ok';
-                  statusEl.innerHTML = '✅ אומת על המפה: ' + exact + ' ' + num + ', ' + city + tag2;
+                  statusEl.innerHTML = '✅ הכתובת אומתה: ' + exact + ' ' + num + ', ' + city + tag2;
                 }
               }).catch(() => {});
           }, 380);
